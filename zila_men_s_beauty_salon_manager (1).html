@@ -1,0 +1,3490 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090b10" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Zila Salon" />
+  <title>Zila Men's Beauty Salon | ዚላ የወንዶች የውበት ሳሎን</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Inter & Noto Sans Ethiopic -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
+          },
+          colors: {
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================
+       DESIGN TOKENS: LUXURY BARBER ATELIER
+       (True Dark Mode & High-Contrast Daylight Mode)
+       ========================================== */
+    :root {
+      --bg-app: #e9edf3;
+      --bg-shell: #f4f6f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-input: #f8fafc;
+      --bg-header: rgba(255, 255, 255, 0.92);
+      --bg-nav: rgba(255, 255, 255, 0.96);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-sheet: 0 -10px 40px rgba(15, 23, 42, 0.18);
+      --accent-gold: #d97706;
+      --accent-gold-soft: rgba(245, 158, 11, 0.14);
+      --accent-emerald: #059669;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.12);
+      --accent-sky: #0284c7;
+      --accent-sky-soft: rgba(14, 165, 233, 0.12);
+      --accent-cyan: #0891b2;
+      --accent-purple: #7c3aed;
+      --accent-rose: #e11d48;
+    }
+
+    html.dark {
+      --bg-app: #040508;
+      --bg-shell: #090b10;
+      --bg-card: #121620;
+      --bg-subtle: #181e2c;
+      --bg-input: #0c1018;
+      --bg-header: rgba(9, 11, 16, 0.92);
+      --bg-nav: rgba(12, 15, 22, 0.96);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #8b9bb4;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+      --shadow-sheet: 0 -12px 45px rgba(0, 0, 0, 0.65);
+      --accent-gold: #fbbf24;
+      --accent-gold-soft: rgba(245, 158, 11, 0.15);
+      --accent-emerald: #34d399;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+      --accent-sky: #38bdf8;
+      --accent-sky-soft: rgba(56, 189, 248, 0.14);
+      --accent-cyan: #22d3ee;
+      --accent-purple: #c084fc;
+      --accent-rose: #fb7185;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+      margin: 0;
+    }
+
+    /* Tabular numerals for crisp, non-jittering money alignment */
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Native Mobile Shell (Centered 480px on desktop, 100% fluid on phones) */
+    .mobile-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background-color: var(--bg-shell);
+      position: relative;
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      padding-bottom: calc(9.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 500px) {
+      .mobile-shell {
+        box-shadow: 0 0 60px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    /* Semantic Theme-Aware Surfaces & Text (Fixes Light Mode Contrast Bug Completely) */
+    .surf-header {
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-top: calc(0.65rem + env(safe-area-inset-top, 0px));
+    }
+    .surf-nav {
+      background-color: var(--bg-nav);
+      border-top: 1px solid var(--border-subtle);
+      padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    .surf-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .surf-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+    }
+    .surf-input {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .surf-input:focus {
+      outline: none;
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    }
+    .surf-input::placeholder {
+      color: var(--text-muted);
+    }
+    .b-divider {
+      border-color: var(--border-subtle);
+    }
+    .t-main { color: var(--text-primary); }
+    .t-sub { color: var(--text-secondary); }
+    .t-muted { color: var(--text-muted); }
+    .t-gold { color: var(--accent-gold); }
+    .t-emerald { color: var(--accent-emerald); }
+    .t-sky { color: var(--accent-sky); }
+    .t-cyan { color: var(--accent-cyan); }
+    .t-purple { color: var(--accent-purple); }
+    .t-rose { color: var(--accent-rose); }
+
+    /* Gradients & Solid Action Buttons (Always preserve high-contrast text) */
+    .gold-gradient {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
+      color: #090b10 !important;
+    }
+    .emerald-gradient {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff !important;
+    }
+    .btn-telegram {
+      background-color: #229ED9;
+      color: #ffffff !important;
+    }
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: #052e16 !important;
+    }
+
+    /* Native-Style Bottom Sheets & Animations */
+    .sheet-backdrop {
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      animation: fadeInBackdrop 0.2s ease-out;
+    }
+    .bottom-sheet-panel {
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sheet);
+      padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+      animation: slideUpSheet 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 9999px;
+      background-color: var(--border-strong);
+      margin: 0 auto 0.75rem auto;
+    }
+
+    @keyframes fadeInBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUpSheet {
+      from { transform: translateY(32px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-animate {
+      animation: tabFade 0.2s ease-out;
+    }
+
+    /* Floating Dock Safe-Area Positioning */
+    .floating-dock-pos {
+      bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Tactile Press Micro-Interaction */
+    .tap-scale {
+      transition: transform 0.12s ease;
+    }
+    .tap-scale:active {
+      transform: scale(0.97);
+    }
+
+    /* Minimum 44px Native Touch Targets */
+    .touch-min {
+      min-height: 44px;
+    }
+    .touch-icon {
+      min-width: 40px;
+      min-height: 40px;
+    }
+
+    /* Hide Scrollbars for Pill Carousels */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ==========================================
+       100% OFFLINE FALLBACK CSS ENGINE
+       (Guarantees clean layout even with zero internet)
+       ========================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .min-w-0 { min-width: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .col-span-1 { grid-column: span 1 / span 1; }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .w-full { width: 100%; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-t-3xl { border-top-left-radius: 1.5rem; border-top-right-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-black { font-weight: 900; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.5rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .overflow-x-auto { overflow-x: auto; }
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .relative { position: relative; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-0 { top: 0; }
+    .bottom-0 { bottom: 0; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .z-20 { z-index: 20; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    button, input, select, textarea { font-family: inherit; }
+  </style>
+</head>
+<body class="select-none">
+
+  <!-- MOBILE VIEWPORT SHELL -->
+  <div class="mobile-shell flex flex-col">
+
+    <!-- ==========================================
+         DECLUTTERED STICKY APP HEADER (Safe-Area Ready)
+         ========================================== -->
+    <header class="sticky top-0 z-30 surf-header backdrop-blur-xl px-3.5 pb-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl gold-gradient flex items-center justify-center shadow-md shadow-amber-500/20 font-black text-base shrink-0">
+            <i class="fa-solid fa-scissors"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="font-black text-sm tracking-tight t-main truncate">ZILA SALON</h1>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-md bg-amber-500/15 t-gold border border-amber-500/25 shrink-0">Ayat-Tafo</span>
+            </div>
+            <p class="text-[11px] t-muted font-medium truncate">ዚላ የወንዶች የውበት ሳሎን</p>
+          </div>
+        </div>
+
+        <!-- Clean Action Controls (Native 40px+ Touch Targets) -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="cycleLanguageMode()" id="langToggleBtn" class="h-9 px-2.5 rounded-xl surf-subtle text-[11px] font-extrabold t-gold tap-scale flex items-center gap-1" title="Switch Language">
+            <span id="langToggleLabel">አማ+EN</span>
+          </button>
+
+          <button type="button" onclick="toggleThemeMode()" id="themeToggleBtn" class="w-9 h-9 rounded-xl surf-subtle t-gold flex items-center justify-center tap-scale" title="Toggle Daylight / Dark Mode">
+            <i id="themeToggleIcon" class="fa-solid fa-sun text-xs"></i>
+          </button>
+
+          <button type="button" onclick="openReportShareModal('daily')" class="w-9 h-9 rounded-xl surf-subtle t-sky flex items-center justify-center tap-scale" title="Share Reports">
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+          </button>
+
+          <button type="button" onclick="openHelpModal()" class="w-9 h-9 rounded-xl surf-subtle t-sub flex items-center justify-center tap-scale" title="How to Use & Install">
+            <i class="fa-solid fa-circle-question text-xs"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- FLOATING TOAST NOTIFICATION -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden w-[90%] max-w-[420px] pointer-events-none">
+      <div class="emerald-gradient px-4 py-3 rounded-2xl shadow-2xl flex items-center justify-between gap-2 text-xs font-extrabold border border-emerald-400/40">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <i class="fa-solid fa-circle-check text-base shrink-0"></i>
+          <span id="toastMessage" class="truncate">Saved successfully!</span>
+        </div>
+        <span class="text-[9px] uppercase tracking-wider bg-black/20 px-2 py-0.5 rounded-lg shrink-0">Zila POS</span>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 px-3.5 pt-3 space-y-4">
+
+      <!-- ==========================================
+           TAB 1: POS — CLEAN 4-STEP FLOW (IMMEDIATELY ABOVE THE FOLD)
+           ========================================== -->
+      <section id="tab-pos" class="tab-content tab-animate space-y-3.5">
+
+        <!-- Compact Today's KPI Pill Strip -->
+        <div class="surf-card rounded-2xl p-2.5">
+          <div class="grid grid-cols-4 gap-1.5 text-center">
+            <div class="surf-subtle rounded-xl py-2 px-1.5">
+              <span class="text-[9px] t-muted font-bold block truncate" data-i18n="stripToday">ዛሬ / Today</span>
+              <span id="posStripTotal" class="text-xs font-black t-main num mt-0.5 block">0</span>
+            </div>
+            <div class="rounded-xl py-2 px-1.5 bg-cyan-500/10 border border-cyan-500/20">
+              <span class="text-[9px] t-cyan font-bold block truncate">📱 Telebirr</span>
+              <span id="posStripTelebirr" class="text-xs font-black t-cyan num mt-0.5 block">0</span>
+            </div>
+            <div class="rounded-xl py-2 px-1.5 bg-purple-500/10 border border-purple-500/20">
+              <span class="text-[9px] t-purple font-bold block truncate">🏦 CBE</span>
+              <span id="posStripCbe" class="text-xs font-black t-purple num mt-0.5 block">0</span>
+            </div>
+            <div class="rounded-xl py-2 px-1.5 bg-emerald-500/10 border border-emerald-500/20">
+              <span class="text-[9px] t-emerald font-bold block truncate">💵 Cash</span>
+              <span id="posStripCash" class="text-xs font-black t-emerald num mt-0.5 block">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Quick-Jump Step Pills -->
+        <div class="grid grid-cols-4 gap-1.5 text-[10px] font-extrabold">
+          <button type="button" onclick="scrollToPosStep('pos-step-1')" class="py-2 px-1.5 rounded-xl surf-card t-main text-center truncate tap-scale flex items-center justify-center gap-1">
+            <span class="w-4 h-4 rounded-full bg-amber-500/20 t-gold text-[9px] font-black flex items-center justify-center shrink-0">1</span>
+            <span class="truncate" data-i18n="step1Short">Staff</span>
+          </button>
+          <button type="button" onclick="scrollToPosStep('pos-step-2')" class="py-2 px-1.5 rounded-xl surf-card t-main text-center truncate tap-scale flex items-center justify-center gap-1">
+            <span class="w-4 h-4 rounded-full bg-amber-500/20 t-gold text-[9px] font-black flex items-center justify-center shrink-0">2</span>
+            <span class="truncate" data-i18n="step2Short">Services</span>
+          </button>
+          <button type="button" onclick="scrollToPosStep('pos-step-3')" class="py-2 px-1.5 rounded-xl surf-card t-main text-center truncate tap-scale flex items-center justify-center gap-1">
+            <span class="w-4 h-4 rounded-full bg-cyan-500/20 t-cyan text-[9px] font-black flex items-center justify-center shrink-0">3</span>
+            <span class="truncate" data-i18n="step3Short">Pay & Tip</span>
+          </button>
+          <button type="button" onclick="scrollToPosStep('pos-step-4')" class="py-2 px-1.5 rounded-xl surf-card t-main text-center truncate tap-scale flex items-center justify-center gap-1">
+            <span class="w-4 h-4 rounded-full bg-emerald-500/20 t-emerald text-[9px] font-black flex items-center justify-center shrink-0">4</span>
+            <span class="truncate" data-i18n="step4Short">Save</span>
+          </button>
+        </div>
+
+        <!-- ==========================================
+             STEP 1: SELECT STAFF (BARBERS & WASHERS)
+             ========================================== -->
+        <div id="pos-step-1" class="surf-card rounded-3xl p-4 space-y-3.5 scroll-mt-20">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-full gold-gradient text-xs font-black flex items-center justify-center shrink-0">1</span>
+              <div class="min-w-0">
+                <h2 class="text-xs font-black t-main leading-tight truncate" data-i18n="step1Title">ባርበር እና አጣቢ ይምረጡ</h2>
+                <p class="text-[10px] t-muted font-medium truncate" data-i18n="step1Sub">Select Barber & Washer</p>
+              </div>
+            </div>
+            <button type="button" onclick="quickJumpToAddStaff()" class="px-2.5 py-1.5 rounded-xl surf-subtle t-sky text-[11px] font-extrabold tap-scale shrink-0 flex items-center gap-1">
+              <i class="fa-solid fa-user-plus text-[10px]"></i>
+              <span>+ Staff</span>
+            </button>
+          </div>
+
+          <!-- Barbers 2-Column Grid -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-extrabold t-sub">✂️ Barber / ፀጉር ቆራጭ</span>
+              <span class="text-[10px] t-gold font-bold">Commission %</span>
+            </div>
+            <div id="posBarberList" class="grid grid-cols-2 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Washers 2-Column Grid -->
+          <div class="space-y-2 pt-3 border-t b-divider">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-extrabold t-sub">🚿 Washer / አጣቢ</span>
+              <button type="button" onclick="selectPosWasher('')" id="noWasherBtn" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold tap-scale">
+                No Washer / የለም
+              </button>
+            </div>
+            <div id="posWasherList" class="grid grid-cols-2 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             STEP 2: SELECT SERVICES
+             ========================================== -->
+        <div id="pos-step-2" class="surf-card rounded-3xl p-4 space-y-3.5 scroll-mt-20">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-full gold-gradient text-xs font-black flex items-center justify-center shrink-0">2</span>
+              <div class="min-w-0">
+                <h2 class="text-xs font-black t-main leading-tight truncate" data-i18n="step2Title">አገልግሎቶችን ይምረጡ</h2>
+                <p class="text-[10px] t-muted font-medium truncate" data-i18n="step2Sub">Tap services to add to bill</p>
+              </div>
+            </div>
+            <button type="button" onclick="clearSelectedServices()" id="clearCartBtn" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 t-rose text-[11px] font-extrabold tap-scale shrink-0">
+              <i class="fa-solid fa-rotate-left mr-1"></i>Clear
+            </button>
+          </div>
+
+          <!-- Swipeable Category Filter Pills -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" onclick="filterPosServices('all')" id="cat-all" class="shrink-0 px-3.5 py-2 rounded-xl gold-gradient font-extrabold text-xs tap-scale">All / ሁሉም</button>
+            <button type="button" onclick="filterPosServices('adult')" id="cat-adult" class="shrink-0 px-3.5 py-2 rounded-xl surf-subtle t-sub font-bold text-xs tap-scale">✂️ Adult / አዋቂ</button>
+            <button type="button" onclick="filterPosServices('kids')" id="cat-kids" class="shrink-0 px-3.5 py-2 rounded-xl surf-subtle t-sub font-bold text-xs tap-scale">👦 Kids / ልጆች</button>
+            <button type="button" onclick="filterPosServices('steam')" id="cat-steam" class="shrink-0 px-3.5 py-2 rounded-xl surf-subtle t-sub font-bold text-xs tap-scale">🧖 Steam / ስቲም</button>
+            <button type="button" onclick="filterPosServices('house')" id="cat-house" class="shrink-0 px-3.5 py-2 rounded-xl surf-subtle t-emerald font-bold text-xs tap-scale">🏠 100% ቤት</button>
+            <button type="button" onclick="filterPosServices('vip')" id="cat-vip" class="shrink-0 px-3.5 py-2 rounded-xl surf-subtle t-gold font-bold text-xs tap-scale">👑 VIP</button>
+          </div>
+
+          <!-- 2-Column Breathable Service Cards Grid -->
+          <div id="posServiceGrid" class="grid grid-cols-2 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Selected Services Mini Cart -->
+          <div class="pt-3 border-t b-divider space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold t-muted">Selected / የተመረጡ</span>
+              <span id="inlineServiceSubtotal" class="t-gold font-black num">0 ETB</span>
+            </div>
+            <div id="inlineCartItemsList" class="space-y-1.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             STEP 3: PAYMENT METHOD & EMPLOYEE TIPS
+             ========================================== -->
+        <div id="pos-step-3" class="surf-card rounded-3xl p-4 space-y-4 scroll-mt-20">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b b-divider">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-cyan-500 text-slate-950 text-xs font-black flex items-center justify-center shrink-0">3</span>
+              <div class="min-w-0">
+                <h2 class="text-xs font-black t-main leading-tight truncate" data-i18n="step3Title">የክፍያ መንገድ እና ቲፕ</h2>
+                <p class="text-[10px] t-muted font-medium truncate" data-i18n="step3Sub">Payment Channel & Optional Tips</p>
+              </div>
+            </div>
+            <span id="activePaymentBadge" class="text-[10px] font-extrabold px-2.5 py-1 rounded-xl bg-cyan-500/15 t-cyan border border-cyan-500/30 shrink-0">
+              📱 Telebirr
+            </span>
+          </div>
+
+          <!-- 3A. Payment Method Tactile Grid -->
+          <div class="space-y-2.5">
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="selectPaymentMethod('telebirr')" id="paybtn-telebirr" class="p-3 rounded-2xl border-2 border-cyan-500 bg-cyan-500/12 text-left tap-scale touch-min">
+                <div class="flex items-center justify-between">
+                  <span class="text-base">📱</span>
+                  <i class="fa-solid fa-circle-check t-cyan text-xs"></i>
+                </div>
+                <span class="text-xs font-black t-main block mt-1">Telebirr</span>
+                <span class="text-[10px] t-cyan font-bold">ቴሌብር</span>
+              </button>
+
+              <button type="button" onclick="selectPaymentMethod('cbe')" id="paybtn-cbe" class="p-3 rounded-2xl surf-subtle text-left tap-scale touch-min">
+                <div class="flex items-center justify-between">
+                  <span class="text-base">🏦</span>
+                  <i class="fa-regular fa-circle t-muted text-xs"></i>
+                </div>
+                <span class="text-xs font-black t-main block mt-1">CBE Bank</span>
+                <span class="text-[10px] t-purple font-bold">ንግድ ባንክ</span>
+              </button>
+
+              <button type="button" onclick="selectPaymentMethod('cash')" id="paybtn-cash" class="p-3 rounded-2xl surf-subtle text-left tap-scale touch-min">
+                <div class="flex items-center justify-between">
+                  <span class="text-base">💵</span>
+                  <i class="fa-regular fa-circle t-muted text-xs"></i>
+                </div>
+                <span class="text-xs font-black t-main block mt-1">Cash</span>
+                <span class="text-[10px] t-emerald font-bold">ጥሬ ገንዘብ</span>
+              </button>
+
+              <button type="button" onclick="selectPaymentMethod('other')" id="paybtn-other" class="p-3 rounded-2xl surf-subtle text-left tap-scale touch-min">
+                <div class="flex items-center justify-between">
+                  <span class="text-base">💳</span>
+                  <i class="fa-regular fa-circle t-muted text-xs"></i>
+                </div>
+                <span class="text-xs font-black t-main block mt-1">Other</span>
+                <span class="text-[10px] t-gold font-bold">ሌላ ባንክ</span>
+              </button>
+
+              <button type="button" onclick="selectPaymentMethod('split')" id="paybtn-split" class="col-span-2 p-3 rounded-2xl surf-subtle text-left tap-scale touch-min">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-black t-main">⚖️ Split Payment / ቅይጥ ክፍያ</span>
+                  <i class="fa-regular fa-circle t-muted text-xs"></i>
+                </div>
+                <span class="text-[10px] t-muted font-semibold block mt-1">e.g. Part Telebirr + Part Cash</span>
+              </button>
+            </div>
+
+            <!-- Split Payment Exact Inputs -->
+            <div id="splitPaymentInputsBox" class="hidden surf-subtle p-3.5 rounded-2xl border border-pink-500/35 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold t-main">Split Amounts (የተከፈለውን መጠን)</span>
+                <button type="button" onclick="autoBalanceSplit()" class="text-[10px] px-2.5 py-1 rounded-lg bg-pink-500/15 text-pink-400 border border-pink-500/30 font-extrabold tap-scale">Auto-Fill Cash</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[10px] t-cyan font-bold block mb-1">📱 Telebirr</label>
+                  <input type="number" id="splitTelebirrInput" min="0" placeholder="0" oninput="updateSplitStatus()" class="w-full surf-input rounded-xl px-3 py-2 text-xs font-black num" />
+                </div>
+                <div>
+                  <label class="text-[10px] t-purple font-bold block mb-1">🏦 CBE</label>
+                  <input type="number" id="splitCbeInput" min="0" placeholder="0" oninput="updateSplitStatus()" class="w-full surf-input rounded-xl px-3 py-2 text-xs font-black num" />
+                </div>
+                <div>
+                  <label class="text-[10px] t-emerald font-bold block mb-1">💵 Cash</label>
+                  <input type="number" id="splitCashInput" min="0" placeholder="0" oninput="updateSplitStatus()" class="w-full surf-input rounded-xl px-3 py-2 text-xs font-black num" />
+                </div>
+                <div>
+                  <label class="text-[10px] t-gold font-bold block mb-1">💳 Other Bank</label>
+                  <input type="number" id="splitOtherInput" min="0" placeholder="0" oninput="updateSplitStatus()" class="w-full surf-input rounded-xl px-3 py-2 text-xs font-black num" />
+                </div>
+              </div>
+              <p id="splitBalanceHint" class="text-[11px] t-muted font-bold"></p>
+            </div>
+
+            <!-- Optional Reference / Payer Note -->
+            <input type="text" id="posPaymentNote" placeholder="Optional: Payer Name / SMS Ref (የከፋይ ስም ወይም ማስታወሻ)" class="w-full surf-input rounded-2xl px-3.5 py-2.5 text-xs font-medium" />
+          </div>
+
+          <!-- 3B. Employee Tips (100% to Staff) -->
+          <div class="space-y-3 pt-3 border-t b-divider">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black t-main">💵 Employee Tips / ቲፕ (Optional)</span>
+              <span class="text-[10px] t-sky font-extrabold bg-sky-500/12 px-2 py-0.5 rounded-lg">100% Staff</span>
+            </div>
+
+            <!-- Barber Tip Card -->
+            <div class="surf-subtle p-3 rounded-2xl space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold t-gold">✂️ Barber Tip / የቆራጭ ቲፕ</span>
+                <select id="posBarberTipStatus" class="text-[10px] font-extrabold surf-input rounded-xl px-2.5 py-1.5">
+                  <option value="unpaid">🔴 Keep / ይቀመጥ</option>
+                  <option value="paid">🟢 Paid Now / ተከፍሏል</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="number" id="posBarberTipInput" min="0" placeholder="0 ETB" oninput="updateLiveCalculation()" class="w-24 surf-input rounded-xl px-3 py-2.5 font-black text-xs num" />
+                <div class="flex gap-1.5 overflow-x-auto no-scrollbar flex-1">
+                  <button type="button" onclick="setQuickTip('posBarberTipInput', 0)" class="px-2.5 py-2.5 rounded-xl surf-card t-muted text-[11px] font-extrabold tap-scale">0</button>
+                  <button type="button" onclick="setQuickTip('posBarberTipInput', 50)" class="px-2.5 py-2.5 rounded-xl bg-amber-500/15 t-gold border border-amber-500/25 text-[11px] font-extrabold tap-scale">+50</button>
+                  <button type="button" onclick="setQuickTip('posBarberTipInput', 100)" class="px-2.5 py-2.5 rounded-xl bg-amber-500/15 t-gold border border-amber-500/25 text-[11px] font-extrabold tap-scale">+100</button>
+                  <button type="button" onclick="setQuickTip('posBarberTipInput', 150)" class="px-2.5 py-2.5 rounded-xl bg-amber-500/15 t-gold border border-amber-500/25 text-[11px] font-extrabold tap-scale">+150</button>
+                  <button type="button" onclick="setQuickTip('posBarberTipInput', 200)" class="px-2.5 py-2.5 rounded-xl bg-amber-500/15 t-gold border border-amber-500/25 text-[11px] font-extrabold tap-scale">+200</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] t-muted">
+                <span>Tip received via:</span>
+                <select id="posBarberTipChannel" class="surf-input rounded-lg px-2 py-1 text-[10px] font-bold">
+                  <option value="same">Same as Bill / ከሂሳቡ ጋር</option>
+                  <option value="cash">💵 Cash Tip</option>
+                  <option value="telebirr">📱 Telebirr</option>
+                  <option value="cbe">🏦 CBE Bank</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Washer Tip Card -->
+            <div class="surf-subtle p-3 rounded-2xl space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold t-sky">🚿 Washer Tip / የአጣቢ ቲፕ</span>
+                <select id="posWasherTipStatus" class="text-[10px] font-extrabold surf-input rounded-xl px-2.5 py-1.5">
+                  <option value="unpaid">🔴 Keep / ይቀመጥ</option>
+                  <option value="paid">🟢 Paid Now / ተከፍሏል</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="number" id="posWasherTipInput" min="0" placeholder="0 ETB" oninput="updateLiveCalculation()" class="w-24 surf-input rounded-xl px-3 py-2.5 font-black text-xs num" />
+                <div class="flex gap-1.5 overflow-x-auto no-scrollbar flex-1">
+                  <button type="button" onclick="setQuickTip('posWasherTipInput', 0)" class="px-2.5 py-2.5 rounded-xl surf-card t-muted text-[11px] font-extrabold tap-scale">0</button>
+                  <button type="button" onclick="setQuickTip('posWasherTipInput', 50)" class="px-2.5 py-2.5 rounded-xl bg-sky-500/15 t-sky border border-sky-500/25 text-[11px] font-extrabold tap-scale">+50</button>
+                  <button type="button" onclick="setQuickTip('posWasherTipInput', 100)" class="px-2.5 py-2.5 rounded-xl bg-sky-500/15 t-sky border border-sky-500/25 text-[11px] font-extrabold tap-scale">+100</button>
+                  <button type="button" onclick="setQuickTip('posWasherTipInput', 150)" class="px-2.5 py-2.5 rounded-xl bg-sky-500/15 t-sky border border-sky-500/25 text-[11px] font-extrabold tap-scale">+150</button>
+                  <button type="button" onclick="setQuickTip('posWasherTipInput', 200)" class="px-2.5 py-2.5 rounded-xl bg-sky-500/15 t-sky border border-sky-500/25 text-[11px] font-extrabold tap-scale">+200</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] t-muted">
+                <span>Tip received via:</span>
+                <select id="posWasherTipChannel" class="surf-input rounded-lg px-2 py-1 text-[10px] font-bold">
+                  <option value="same">Same as Bill / ከሂሳቡ ጋር</option>
+                  <option value="cash">💵 Cash Tip</option>
+                  <option value="telebirr">📱 Telebirr</option>
+                  <option value="cbe">🏦 CBE Bank</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             STEP 4: RECEIPT-STYLE SUMMARY & COMPLETE SALE
+             ========================================== -->
+        <div id="pos-step-4" class="surf-card rounded-3xl p-4 space-y-3.5 border-2 border-emerald-500/40 scroll-mt-20">
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b b-divider">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-full emerald-gradient text-xs font-black flex items-center justify-center shrink-0">4</span>
+              <div class="min-w-0">
+                <h2 class="text-xs font-black t-main leading-tight truncate" data-i18n="step4Title">ማጠቃለያ እና መመዝገቢያ</h2>
+                <p id="sheetStaffSummary" class="text-[10px] t-gold font-bold truncate">✂️ ባርበር 1</p>
+              </div>
+            </div>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-emerald-500/15 t-emerald">Live Split</span>
+          </div>
+
+          <!-- Receipt Summary Box -->
+          <div class="surf-subtle p-3.5 rounded-2xl space-y-3">
+            <div class="flex items-center justify-between border-b b-divider pb-2.5">
+              <div>
+                <span class="text-xs t-sub font-extrabold block">Total Bill / ጠቅላላ ክፍያ</span>
+                <span id="previewFormulaNote" class="text-[10px] t-muted font-semibold num">100% House: 0 | Shared: 0</span>
+              </div>
+              <span id="previewGrandTotal" class="text-2xl font-black t-main num">0 ETB</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div>
+                <span class="text-[10px] t-muted font-bold block">🏠 Owner/House</span>
+                <span id="previewOwnerShare" class="text-xs font-black t-emerald num block mt-0.5">0 ETB</span>
+                <span id="previewHouse100Tag" class="text-[9px] t-muted block truncate">Incl. Wash/Dye</span>
+              </div>
+              <div class="border-x b-divider px-1">
+                <span class="text-[10px] t-muted font-bold block">✂️ Barber</span>
+                <span id="previewBarberShare" class="text-xs font-black t-gold num block mt-0.5">0 ETB</span>
+                <span id="previewBarberPctTag" class="text-[9px] t-muted block">60% Split</span>
+              </div>
+              <div>
+                <span class="text-[10px] t-muted font-bold block">💵 Tips</span>
+                <span id="previewTotalTips" class="text-xs font-black t-sky num block mt-0.5">0 ETB</span>
+                <span class="text-[9px] t-muted block">100% Staff</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ergonomic Action Buttons -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" onclick="resetPosFormCompletely()" class="col-span-1 touch-min rounded-2xl surf-subtle t-rose font-extrabold text-xs flex items-center justify-center gap-1.5 tap-scale">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>Reset</span>
+            </button>
+            <button type="button" onclick="saveTransaction()" class="col-span-2 touch-min py-3.5 rounded-2xl emerald-gradient font-black text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 tap-scale">
+              <i class="fa-solid fa-circle-check text-base"></i>
+              <span>መዝግብ / Complete Sale</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TODAY'S RECENT TRANSACTIONS -->
+        <div class="surf-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-black t-main flex items-center gap-1.5">
+                <i class="fa-solid fa-clock-rotate-left t-gold"></i>
+                <span>Today's Sales / የዛሬ ሽያጮች</span>
+              </h3>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openReportShareModal('daily')" class="px-2.5 py-1.5 rounded-xl bg-sky-500/15 border border-sky-500/30 t-sky font-extrabold text-[10px] flex items-center gap-1 tap-scale">
+                <i class="fa-brands fa-telegram"></i>
+                <span>Share / ላክ</span>
+              </button>
+              <span id="posTodayCountBadge" class="text-[10px] font-black px-2 py-1 rounded-xl surf-subtle t-gold num">0</span>
+            </div>
+          </div>
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" onclick="filterTxByPayment('all')" id="postxpay-all" class="shrink-0 px-3 py-1.5 rounded-xl gold-gradient font-extrabold text-[10px] tap-scale">All</button>
+            <button type="button" onclick="filterTxByPayment('telebirr')" id="postxpay-telebirr" class="shrink-0 px-3 py-1.5 rounded-xl surf-subtle t-cyan font-bold text-[10px] tap-scale">📱 Telebirr</button>
+            <button type="button" onclick="filterTxByPayment('cbe')" id="postxpay-cbe" class="shrink-0 px-3 py-1.5 rounded-xl surf-subtle t-purple font-bold text-[10px] tap-scale">🏦 CBE</button>
+            <button type="button" onclick="filterTxByPayment('cash')" id="postxpay-cash" class="shrink-0 px-3 py-1.5 rounded-xl surf-subtle t-emerald font-bold text-[10px] tap-scale">💵 Cash</button>
+            <button type="button" onclick="filterTxByPayment('other')" id="postxpay-other" class="shrink-0 px-3 py-1.5 rounded-xl surf-subtle t-gold font-bold text-[10px] tap-scale">💳 Other</button>
+          </div>
+
+          <div id="posRecentSalesList" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==========================================
+           TAB 2: TIPS TRACKER (የቲፕ መቆጣጠሪያ)
+           ========================================== -->
+      <section id="tab-tips" class="tab-content tab-animate hidden space-y-3.5">
+        <!-- Hero Unpaid Tips Summary Banner -->
+        <div class="surf-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider t-sky block">100% Employee Tips</span>
+              <h2 class="text-sm font-black t-main mt-0.5">Tips Held at Desk / ያልተከፈሉ ቲፖች</h2>
+            </div>
+            <button type="button" onclick="openReportShareModal('tips')" class="px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-500/30 t-sky font-extrabold text-[11px] flex items-center gap-1.5 tap-scale shrink-0">
+              <i class="fa-solid fa-share-nodes"></i>
+              <span>Share</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/25">
+              <span class="text-[10px] t-rose font-bold block">🔴 Unpaid / ያልተከፈለ</span>
+              <span id="tipsHeroUnpaidTotal" class="text-lg font-black t-main num block mt-0.5">0 ETB</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
+              <span class="text-[10px] t-emerald font-bold block">🟢 Paid / የተከፈለ</span>
+              <span id="tipsHeroPaidTotal" class="text-lg font-black t-main num block mt-0.5">0 ETB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Employee Tip Cards -->
+        <div id="employeeTipCards" class="space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Tip History Log -->
+        <div class="surf-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-black t-main">Tip History / የቲፕ ዝርዝር</h3>
+            <div class="flex surf-subtle p-1 rounded-xl text-[11px]">
+              <button type="button" onclick="filterTipLog('all')" id="tipfilter-all" class="px-2.5 py-1 rounded-lg gold-gradient font-extrabold">All</button>
+              <button type="button" onclick="filterTipLog('unpaid')" id="tipfilter-unpaid" class="px-2.5 py-1 rounded-lg t-muted font-bold">Unpaid</button>
+              <button type="button" onclick="filterTipLog('paid')" id="tipfilter-paid" class="px-2.5 py-1 rounded-lg t-muted font-bold">Paid</button>
+            </div>
+          </div>
+          <div id="tipLogList" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB 3: WEEKLY COMMISSION & PAYROLL (ሳምንታዊ ክፍፍል)
+           ========================================== -->
+      <section id="tab-payroll" class="tab-content tab-animate hidden space-y-3.5">
+        <div class="surf-card rounded-3xl p-4 space-y-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider t-gold block">Weekly Settlement</span>
+              <h2 class="text-sm font-black t-main mt-0.5">End-of-Week Share / ሳምንታዊ ክፍፍል</h2>
+              <p class="text-[11px] t-muted mt-0.5">60% Barber 1 • 50% Barber 2 • 100% House Wash & Dye</p>
+            </div>
+            <button type="button" onclick="openReportShareModal('weekly')" class="px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-500/30 t-sky font-extrabold text-[11px] flex items-center gap-1.5 tap-scale shrink-0">
+              <i class="fa-brands fa-telegram"></i>
+              <span>Share</span>
+            </button>
+          </div>
+
+          <!-- Visual Split Bar -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-[10px] font-extrabold">
+              <span class="t-emerald">🏠 Owner Share <span id="payrollOwnerPctLabel" class="num">(0%)</span></span>
+              <span class="t-gold">✂️ Barbers <span id="payrollBarberPctLabel" class="num">(0%)</span></span>
+            </div>
+            <div class="w-full h-2.5 rounded-full surf-subtle overflow-hidden flex">
+              <div id="payrollOwnerBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 50%"></div>
+              <div id="payrollBarberBar" class="h-full bg-amber-500 transition-all duration-300" style="width: 50%"></div>
+            </div>
+          </div>
+
+          <!-- Payout Channel & Settle All -->
+          <div class="flex items-center justify-between gap-2 pt-2.5 border-t b-divider">
+            <select id="payrollPayoutMethod" class="surf-input text-xs font-extrabold rounded-xl px-3 py-2.5 flex-1">
+              <option value="telebirr">📱 Pay via Telebirr</option>
+              <option value="cbe">🏦 Pay via CBE Bank</option>
+              <option value="cash">💵 Pay via Cash</option>
+              <option value="other">💳 Pay via Other Bank</option>
+            </select>
+            <button type="button" onclick="settleAllBarbersWeek()" class="px-4 py-2.5 rounded-xl emerald-gradient font-black text-xs shadow-md tap-scale shrink-0">
+              <i class="fa-solid fa-check-double mr-1"></i>Settle All
+            </button>
+          </div>
+        </div>
+
+        <!-- Weekly KPI Cards -->
+        <div id="payrollSummaryBanner" class="grid grid-cols-2 gap-2.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Active Week Collected By Method -->
+        <div class="surf-card rounded-2xl p-3.5 space-y-2">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider t-muted block">
+            Active Week Collected (ያልተወራረደ ገቢ)
+          </span>
+          <div id="payrollChannelBreakdown" class="grid grid-cols-4 gap-1.5 text-center">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Individual Staff Settlement Cards -->
+        <div id="payrollEmployeeCards" class="space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Weekly Settlement History -->
+        <div class="surf-card rounded-3xl p-4 space-y-2.5">
+          <h3 class="text-xs font-black t-main flex items-center gap-1.5">
+            <i class="fa-solid fa-receipt t-emerald"></i>
+            <span>Payout History / የተከፈሉ ታሪኮች</span>
+          </h3>
+          <div id="payoutHistoryList" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB 4: OWNER WALLET & RECONCILIATION (የባለቤት ሂሳብ)
+           ========================================== -->
+      <section id="tab-owner" class="tab-content tab-animate hidden space-y-3.5">
+        <div class="surf-card rounded-3xl p-4 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-black t-main">Wallet & Bank / ሂሳብ</h2>
+              <p class="text-[10px] t-muted">Telebirr, CBE & Cash Reconciliation</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openReportShareModal('wallet')" class="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-500/30 t-sky flex items-center justify-center tap-scale" title="Share Wallet Report">
+                <i class="fa-solid fa-share-nodes text-xs"></i>
+              </button>
+              <div class="flex surf-subtle p-1 rounded-xl text-[10px]">
+                <button type="button" onclick="setOwnerPeriodFilter('today')" id="ownerperiod-today" class="px-2.5 py-1 rounded-lg t-muted font-bold">Today</button>
+                <button type="button" onclick="setOwnerPeriodFilter('unsettled')" id="ownerperiod-unsettled" class="px-2.5 py-1 rounded-lg t-muted font-bold">Week</button>
+                <button type="button" onclick="setOwnerPeriodFilter('all')" id="ownerperiod-all" class="px-2.5 py-1 rounded-lg gold-gradient font-extrabold">All</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="ownerPaymentChannelsGrid" class="grid grid-cols-2 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+
+          <div id="ownerStatsGrid" class="grid grid-cols-2 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 100% House Services Revenue Card (Hair Wash & Hair/Beard Dye) -->
+        <div class="surf-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase t-emerald block">🏠 100% House Revenue</span>
+              <h3 class="text-xs font-black t-main">Hair Wash & Dye (እጥበት እና ቀለም)</h3>
+            </div>
+            <span id="ownerHouse100Total" class="text-base font-black t-emerald num">0 ETB</span>
+          </div>
+          <div id="ownerHouseServicesBreakdown" class="grid grid-cols-2 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Collapsible Expense & Staff Advance Drawer -->
+        <div class="surf-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between cursor-pointer" onclick="toggleExpenseDrawer()">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-rose-500/15 t-rose flex items-center justify-center text-xs">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+              </span>
+              <div>
+                <h3 class="text-xs font-black t-main">Expenses & Staff Advances / ወጪ እና ብድር</h3>
+                <p class="text-[10px] t-muted">Tap to record shop supply or staff advance</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="ownerExpensesTotalBadge" class="text-xs font-black t-rose num">0 ETB</span>
+              <i id="expenseDrawerChevron" class="fa-solid fa-chevron-down text-xs t-muted"></i>
+            </div>
+          </div>
+
+          <div id="expenseDrawerBody" class="hidden pt-3 border-t b-divider space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="expTypeInput" onchange="toggleExpenseStaffSelect()" class="surf-input rounded-xl px-3 py-2.5 text-xs font-bold">
+                <option value="shop">🏪 Shop Expense (የቤት ወጪ)</option>
+                <option value="advance">👤 Staff Advance (ብድር)</option>
+              </select>
+              <select id="expStaffIdInput" class="hidden surf-input rounded-xl px-3 py-2.5 text-xs font-bold">
+                <!-- Populated by JS -->
+              </select>
+              <input type="text" id="expTitleInput" placeholder="Reason (e.g. Shampoo, Coffee, Advance)" class="col-span-2 surf-input rounded-xl px-3 py-2.5 text-xs" />
+              <input type="number" id="expAmountInput" min="0" placeholder="Amount (ETB)" class="surf-input rounded-xl px-3 py-2.5 text-xs font-black num" />
+              <select id="expMethodInput" class="surf-input rounded-xl px-3 py-2.5 text-xs font-bold">
+                <option value="cash">💵 Cash</option>
+                <option value="telebirr">📱 Telebirr</option>
+                <option value="cbe">🏦 CBE Bank</option>
+              </select>
+            </div>
+            <button type="button" onclick="addExpenseOrAdvance()" class="w-full touch-min rounded-xl bg-rose-500/15 border border-rose-500/35 t-rose font-black text-xs flex items-center justify-center gap-1.5 tap-scale">
+              <i class="fa-solid fa-plus-circle"></i>
+              <span>Record Expense / ወጪ ወይም ብድር መዝግብ</span>
+            </button>
+
+            <div id="expensesListContainer" class="space-y-2 pt-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Searchable & Filterable Transaction Log -->
+        <div class="surf-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-black t-main">All Transactions / ሁሉም መዝገቦች</h3>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="exportTransactionsCSV()" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 t-emerald font-extrabold text-[10px] flex items-center gap-1 tap-scale">
+                <i class="fa-solid fa-file-csv"></i>
+                <span>Excel CSV</span>
+              </button>
+              <span id="recentCountBadge" class="text-[10px] font-black px-2 py-1 rounded-xl surf-subtle t-gold num">0</span>
+            </div>
+          </div>
+
+          <input type="text" id="txSearchInput" oninput="renderRecentTransactions()" placeholder="Search service, barber, or SMS ref..." class="w-full surf-input rounded-2xl px-3.5 py-2.5 text-xs" />
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" onclick="filterTxByPayment('all')" id="txpay-all" class="shrink-0 px-3 py-1.5 rounded-xl gold-gradient font-extrabold text-[11px]">All</button>
+            <button type="button" onclick="filterTxByPayment('telebirr')" id="txpay-telebirr" class="shrink-0 px-3 py-1.5 rounded-xl surf-subtle t-sub font-bold text-[11px]">📱 Telebirr</button>
+            <button type="button" onclick="filterTxByPayment('cbe')" id="txpay-cbe" class="shrink-0 px-3 py-1.5 rounded-xl surf-subtle t-sub font-bold text-[11px]">🏦 CBE</button>
+            <button type="button" onclick="filterTxByPayment('cash')" id="txpay-cash" class="shrink-0 px-3 py-1.5 rounded-xl surf-subtle t-sub font-bold text-[11px]">💵 Cash</button>
+            <button type="button" onclick="filterTxByPayment('other')" id="txpay-other" class="shrink-0 px-3 py-1.5 rounded-xl surf-subtle t-sub font-bold text-[11px]">💳 Other</button>
+            <button type="button" onclick="filterTxByPayment('unpaid_tips')" id="txpay-unpaid_tips" class="shrink-0 px-3 py-1.5 rounded-xl surf-subtle t-rose font-bold text-[11px]">🔴 Unpaid Tips</button>
+          </div>
+
+          <div id="recentTransactionsList" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB 5: SETUP SERVICES, STAFF & BACKUP (ማስተካከያ)
+           ========================================== -->
+      <section id="tab-settings" class="tab-content tab-animate hidden space-y-3.5">
+        <!-- Segmented Control -->
+        <div class="grid grid-cols-3 gap-1.5 surf-card p-1.5 rounded-2xl">
+          <button type="button" onclick="switchSettingsSubTab('services')" id="subtab-services-btn" class="py-2.5 rounded-xl gold-gradient font-extrabold text-xs tap-scale">💈 Services</button>
+          <button type="button" onclick="switchSettingsSubTab('staff')" id="subtab-staff-btn" class="py-2.5 rounded-xl t-muted font-bold text-xs tap-scale">👥 Staff</button>
+          <button type="button" onclick="switchSettingsSubTab('backup')" id="subtab-backup-btn" class="py-2.5 rounded-xl t-muted font-bold text-xs tap-scale">💾 Backup</button>
+        </div>
+
+        <!-- SUB-PANE 1: CONFIGURABLE SERVICES -->
+        <div id="settings-services-pane" class="space-y-3.5">
+          <div class="surf-card rounded-3xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 id="serviceFormTitle" class="text-xs font-black t-gold flex items-center gap-1.5">
+                <i class="fa-solid fa-plus-circle"></i> Add / Edit Service (አገልግሎት እና ዋጋ)
+              </h3>
+              <button type="button" onclick="resetServiceForm()" id="cancelServiceEditBtn" class="hidden text-[11px] t-rose font-extrabold">Cancel</button>
+            </div>
+            <input type="hidden" id="editServiceId" value="" />
+            <div class="grid grid-cols-2 gap-2.5">
+              <input type="text" id="srvNameAm" placeholder="የአገልግሎት ስም (Amharic)" class="surf-input rounded-xl px-3 py-2.5 text-xs" />
+              <input type="text" id="srvNameEn" placeholder="Service Name (English)" class="surf-input rounded-xl px-3 py-2.5 text-xs" />
+              <input type="number" id="srvPrice" placeholder="Price in ETB (ዋጋ)" class="surf-input rounded-xl px-3 py-2.5 text-xs font-black num" />
+              <select id="srvCategory" class="surf-input rounded-xl px-3 py-2.5 text-xs font-bold">
+                <option value="adult">✂️ Adult / አዋቂ</option>
+                <option value="kids">👦 Kids / ልጆች</option>
+                <option value="steam">🧖 Steam / ስቲም</option>
+                <option value="house">🏠 House / እጥበት & ቀለም</option>
+                <option value="vip">👑 VIP Package</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center gap-2 p-3 rounded-xl surf-subtle cursor-pointer">
+                <input type="radio" name="srvRule" value="commission" checked class="accent-amber-500" />
+                <span class="font-bold t-gold">✂️ Shared % (የጋራ)</span>
+              </label>
+              <label class="flex items-center gap-2 p-3 rounded-xl surf-subtle cursor-pointer">
+                <input type="radio" name="srvRule" value="house100" class="accent-emerald-500" />
+                <span class="font-bold t-emerald">🏠 100% House</span>
+              </label>
+            </div>
+            <button type="button" onclick="saveServiceConfig()" class="w-full touch-min rounded-2xl gold-gradient font-black text-xs tap-scale">
+              Save Service / አገልግሎት መዝግብ
+            </button>
+          </div>
+
+          <div class="surf-card rounded-3xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs font-black t-main">Price List / የአገልግሎት ዝርዝር</h4>
+              <button type="button" onclick="openReportShareModal('pricelist')" class="px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-500/30 t-sky font-extrabold text-[10px] flex items-center gap-1 tap-scale">
+                <i class="fa-brands fa-telegram"></i>
+                <span>Share Price List</span>
+              </button>
+            </div>
+            <div id="settingsServiceList" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANE 2: CONFIGURABLE STAFF -->
+        <div id="settings-staff-pane" class="hidden space-y-3.5">
+          <div class="surf-card rounded-3xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 id="staffFormTitle" class="text-xs font-black t-gold flex items-center gap-1.5">
+                <i class="fa-solid fa-user-plus"></i> Add / Edit Staff (ሰራተኛ እና ስምምነት)
+              </h3>
+              <button type="button" onclick="resetStaffForm()" id="cancelStaffEditBtn" class="hidden text-[11px] t-rose font-extrabold">Cancel</button>
+            </div>
+            <input type="hidden" id="editStaffId" value="" />
+            <div class="grid grid-cols-2 gap-2.5">
+              <input type="text" id="empName" placeholder="e.g. ባርበር 3 / Barber 3" class="surf-input rounded-xl px-3 py-2.5 text-xs" />
+              <select id="empRole" onchange="toggleEmpCompFields(true)" class="surf-input rounded-xl px-3 py-2.5 text-xs font-bold">
+                <option value="barber">✂️ Barber (Commission %)</option>
+                <option value="washer">🚿 Washer (Monthly Salary)</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between text-[10px] t-muted surf-subtle px-3 py-2 rounded-xl">
+              <span>Quick Auto-Name:</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="fillNextStaffName('barber')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 t-gold border border-amber-500/30 font-extrabold tap-scale">+ Next Barber</button>
+                <button type="button" onclick="fillNextStaffName('washer')" class="px-2.5 py-1 rounded-lg bg-sky-500/15 t-sky border border-sky-500/30 font-extrabold tap-scale">+ Next Washer</button>
+              </div>
+            </div>
+            <div id="empCommissionWrap">
+              <label class="text-[10px] t-gold font-bold block mb-1">Barber Commission Share % (e.g. 60 or 50)</label>
+              <input type="number" id="empCommission" value="50" min="0" max="100" class="w-full surf-input rounded-xl px-3 py-2.5 text-xs font-black num" />
+            </div>
+            <div id="empSalaryWrap" class="hidden">
+              <label class="text-[10px] t-sky font-bold block mb-1">Monthly Fixed Salary in ETB (ወርሃዊ ደሞዝ)</label>
+              <input type="number" id="empSalary" value="6000" min="0" class="w-full surf-input rounded-xl px-3 py-2.5 text-xs font-black num" />
+            </div>
+            <button type="button" onclick="saveStaffConfig()" class="w-full touch-min rounded-2xl gold-gradient font-black text-xs tap-scale">
+              Save Employee / ሰራተኛ መዝግብ
+            </button>
+          </div>
+
+          <div class="surf-card rounded-3xl p-4 space-y-2.5">
+            <h4 class="text-xs font-black t-main">Current Team / የሰራተኞች ዝርዝር</h4>
+            <div id="settingsStaffList" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANE 3: BACKUP, RESTORE & TOOLS -->
+        <div id="settings-backup-pane" class="hidden space-y-3.5">
+          <div class="surf-card rounded-3xl p-4 space-y-3">
+            <div>
+              <h3 class="text-xs font-black t-main">Backup & Data Safety / መረጃ መጠበቂያ</h3>
+              <p class="text-[11px] t-muted mt-0.5">Save a weekly backup to Telegram Saved Messages or Google Drive.</p>
+            </div>
+            <div class="grid grid-cols-1 gap-2.5">
+              <button type="button" onclick="exportBackupJSON()" class="w-full touch-min rounded-2xl emerald-gradient font-black text-xs flex items-center justify-center gap-2 tap-scale">
+                <i class="fa-solid fa-download"></i> Export Backup File (.json)
+              </button>
+              <label class="w-full touch-min rounded-2xl bg-sky-600 text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer tap-scale">
+                <i class="fa-solid fa-upload"></i> Restore Backup File (.json)
+                <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="loadSampleDemoTransactions()" class="w-full touch-min rounded-2xl bg-amber-500/15 border border-amber-500/35 t-gold font-black text-xs flex items-center justify-center gap-2 tap-scale">
+                <i class="fa-solid fa-flask"></i> Load Sample Sale (ለሙከራ ሽያጭ ጨምር)
+              </button>
+              <button type="button" onclick="openResetConfirmModal()" class="w-full touch-min rounded-2xl bg-rose-500/15 border border-rose-500/35 t-rose font-black text-xs flex items-center justify-center gap-2 tap-scale">
+                <i class="fa-solid fa-trash-can"></i> Factory Reset All Data
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==========================================
+         SMART FLOATING CHECKOUT DOCK (Auto-hides when Step 3/4 is in view)
+         ========================================== -->
+    <div id="stickyCheckoutDock" class="hidden fixed floating-dock-pos left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 px-3.5 pointer-events-none transition-all duration-200">
+      <div class="pointer-events-auto rounded-2xl surf-card border-2 border-amber-500/75 shadow-2xl p-2.5 backdrop-blur-xl">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0 pl-1">
+            <div class="flex items-center gap-1.5">
+              <span id="dockCountBadge" class="px-2 py-0.5 rounded-lg gold-gradient font-black text-xs num">0</span>
+              <span id="dockTotalAmount" class="text-sm font-black t-main num">0 ETB</span>
+            </div>
+            <div class="flex items-center gap-2 text-[10px] mt-0.5 truncate num">
+              <span class="t-emerald font-bold">🏠 <b id="dockOwnerCut">0</b></span>
+              <span class="t-muted">•</span>
+              <span class="t-gold font-bold">✂️ <b id="dockBarberCut">0</b></span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="clearSelectedServices()" class="w-9 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 t-rose flex items-center justify-center tap-scale" title="Clear Selected">
+              <i class="fa-solid fa-trash-can text-xs"></i>
+            </button>
+            <button type="button" onclick="scrollToPosStep('pos-step-3')" class="px-3.5 h-10 rounded-xl gold-gradient font-black text-xs shadow-md flex items-center gap-1.5 tap-scale">
+              <span>Pay / ክፍያ</span>
+              <i class="fa-solid fa-arrow-down text-[10px]"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         NATIVE BOTTOM SHEET: HELP & INSTALL GUIDE
+         ========================================== -->
+    <div id="helpModal" class="fixed inset-0 z-50 hidden sheet-backdrop flex items-end justify-center" onclick="if(event.target===this) closeHelpModal()">
+      <div class="bottom-sheet-panel max-w-[480px] w-full rounded-t-3xl p-5 space-y-4 max-h-[88dvh] overflow-y-auto">
+        <div class="sheet-handle"></div>
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-black t-main">How to Use & Install / አጠቃቀም</h3>
+            <p class="text-[11px] t-muted">Works 100% offline on Android & iPhone</p>
+          </div>
+          <button type="button" onclick="closeHelpModal()" class="w-9 h-9 rounded-full surf-subtle t-sub flex items-center justify-center tap-scale">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="surf-subtle p-3 rounded-2xl">
+            <span class="font-black t-gold block">1. Staff / ባርበር</span>
+            <span class="t-muted text-[11px]">Tap Barber (60% / 50%) and Washer.</span>
+          </div>
+          <div class="surf-subtle p-3 rounded-2xl">
+            <span class="font-black t-gold block">2. Services / አገልግሎት</span>
+            <span class="t-muted text-[11px]">Tap cards & adjust price with -25/+25.</span>
+          </div>
+          <div class="surf-subtle p-3 rounded-2xl">
+            <span class="font-black t-cyan block">3. Pay & Tip / ክፍያ</span>
+            <span class="t-muted text-[11px]">Pick Telebirr, CBE, Cash or Split + Tips.</span>
+          </div>
+          <div class="surf-subtle p-3 rounded-2xl">
+            <span class="font-black t-emerald block">4. Save / መዝግብ</span>
+            <span class="t-muted text-[11px]">Tap Complete Sale to log & split automatically.</span>
+          </div>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-1">
+            <p class="font-extrabold t-emerald">✅ 100% Offline Ready (ያለ ኢንተርኔት ይሰራል)</p>
+            <p class="text-[11px] t-sub">All records are saved safely inside your phone's local storage. Even without Wi-Fi or mobile data, everything works smoothly.</p>
+          </div>
+          <div class="p-3 rounded-2xl surf-subtle space-y-1">
+            <p class="font-extrabold t-main"><i class="fa-brands fa-android t-emerald mr-1"></i> Android (Chrome): <span class="font-normal t-sub">Menu (⋮) → Add to Home screen</span></p>
+            <p class="font-extrabold t-main"><i class="fa-brands fa-apple t-sky mr-1"></i> iPhone (Safari): <span class="font-normal t-sub">Share (⬆️) → Add to Home Screen</span></p>
+          </div>
+        </div>
+
+        <button type="button" onclick="closeHelpModal()" class="w-full touch-min rounded-2xl gold-gradient font-black text-xs tap-scale">
+          Got It / ተረድቻለሁ
+        </button>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         NATIVE BOTTOM SHEET: DELETE / RESET CONFIRMATION (Safeguard)
+         ========================================== -->
+    <div id="confirmActionModal" class="fixed inset-0 z-50 hidden sheet-backdrop flex items-end justify-center" onclick="if(event.target===this) closeConfirmModal()">
+      <div class="bottom-sheet-panel max-w-[480px] w-full rounded-t-3xl p-5 space-y-4 text-center">
+        <div class="sheet-handle"></div>
+        <div class="w-12 h-12 rounded-2xl bg-rose-500/15 t-rose flex items-center justify-center mx-auto text-xl">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div>
+          <h3 id="confirmModalTitle" class="text-base font-black t-main">Confirm Delete?</h3>
+          <p id="confirmModalDesc" class="text-xs t-muted mt-1">This action cannot be undone.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="closeConfirmModal()" class="touch-min rounded-2xl surf-subtle t-main font-bold text-xs tap-scale">Cancel / ተው</button>
+          <button type="button" id="confirmModalActionBtn" onclick="executePendingConfirmAction()" class="touch-min rounded-2xl bg-rose-600 text-white font-black text-xs tap-scale">Delete / አጥፋ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         NATIVE BOTTOM SHEET: MULTI-PLATFORM SHARE HUB
+         ========================================== -->
+    <div id="shareHubModal" class="fixed inset-0 z-50 hidden sheet-backdrop flex items-end justify-center" onclick="if(event.target===this) closeShareHubModal()">
+      <div class="bottom-sheet-panel max-w-[480px] w-full rounded-t-3xl p-4 space-y-3.5 max-h-[90dvh] flex flex-col">
+        <div class="sheet-handle"></div>
+        <div class="flex items-center justify-between pb-2 border-b b-divider">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-sky-500/15 t-sky flex items-center justify-center text-sm">
+              <i class="fa-solid fa-paper-plane"></i>
+            </span>
+            <div>
+              <h3 id="shareModalTitle" class="text-xs font-black t-main">Share Report / መረጃ ማጋሪያ</h3>
+              <p class="text-[10px] t-muted">Telegram, WhatsApp, SMS, Email or Copy</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeShareHubModal()" class="w-9 h-9 rounded-full surf-subtle t-sub flex items-center justify-center tap-scale">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Report Preset Pills -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" onclick="switchShareReportPreset('daily')" id="sharepreset-daily" class="shrink-0 px-3 py-1.5 rounded-xl gold-gradient font-extrabold text-[10px] tap-scale">📊 Today</button>
+          <button type="button" onclick="switchShareReportPreset('weekly')" id="sharepreset-weekly" class="shrink-0 px-3 py-1.5 rounded-xl surf-subtle t-sub font-bold text-[10px] tap-scale">⚖️ Weekly</button>
+          <button type="button" onclick="switchShareReportPreset('tips')" id="sharepreset-tips" class="shrink-0 px-3 py-1.5 rounded-xl surf-subtle t-sub font-bold text-[10px] tap-scale">💵 Tips</button>
+          <button type="button" onclick="switchShareReportPreset('wallet')" id="sharepreset-wallet" class="shrink-0 px-3 py-1.5 rounded-xl surf-subtle t-sub font-bold text-[10px] tap-scale">🏦 Wallet</button>
+          <button type="button" onclick="switchShareReportPreset('pricelist')" id="sharepreset-pricelist" class="shrink-0 px-3 py-1.5 rounded-xl surf-subtle t-sub font-bold text-[10px] tap-scale">💈 Price List</button>
+        </div>
+
+        <!-- Editable Message Preview -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[10px] t-muted font-bold">
+            <span>Message Preview (Editable):</span>
+            <button type="button" onclick="copyShareMessageToClipboard()" class="t-gold font-extrabold flex items-center gap-1">
+              <i class="fa-regular fa-copy"></i> Copy / ኮፒ
+            </button>
+          </div>
+          <textarea id="shareMessageTextarea" rows="7" class="w-full surf-input rounded-2xl p-3 text-[11px] font-medium leading-relaxed resize-none"></textarea>
+        </div>
+
+        <!-- Platform Buttons -->
+        <div class="space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="shareViaPlatform('telegram')" class="touch-min px-3 rounded-2xl btn-telegram font-black text-xs flex items-center justify-center gap-2 tap-scale">
+              <i class="fa-brands fa-telegram text-base"></i>
+              <span>Telegram / ቴሌግራም</span>
+            </button>
+            <button type="button" onclick="shareViaPlatform('whatsapp')" class="touch-min px-3 rounded-2xl btn-whatsapp font-black text-xs flex items-center justify-center gap-2 tap-scale">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span>WhatsApp / ዋትስአፕ</span>
+            </button>
+            <button type="button" onclick="shareViaPlatform('sms')" class="touch-min px-3 rounded-2xl bg-amber-500/15 border border-amber-500/30 t-gold font-extrabold text-xs flex items-center justify-center gap-2 tap-scale">
+              <i class="fa-solid fa-comment-sms"></i>
+              <span>SMS / ሜሴጅ</span>
+            </button>
+            <button type="button" onclick="copyShareMessageToClipboard()" class="touch-min px-3 rounded-2xl surf-subtle t-main font-extrabold text-xs flex items-center justify-center gap-2 tap-scale">
+              <i class="fa-solid fa-copy t-gold"></i>
+              <span>Copy / ኮፒ</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="shareViaPlatform('email')" class="col-span-1 touch-min px-2 rounded-2xl surf-subtle t-sub font-bold text-xs flex items-center justify-center gap-1.5 tap-scale">
+              <i class="fa-solid fa-envelope t-sky"></i>
+              <span>Email</span>
+            </button>
+            <button type="button" onclick="shareViaPlatform('native')" class="col-span-2 touch-min px-3 rounded-2xl gold-gradient font-black text-xs flex items-center justify-center gap-2 tap-scale">
+              <i class="fa-solid fa-share-from-square"></i>
+              <span>More Apps (IMO, Viber...)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         BOTTOM THUMB NAVIGATION BAR (5 TABS + iOS/Android Safe Area)
+         ========================================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 surf-nav backdrop-blur-xl px-2 pt-1.5">
+      <div class="grid grid-cols-5 gap-1">
+        <button type="button" onclick="switchTab('pos')" id="nav-pos" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl t-gold bg-amber-500/15 font-extrabold tap-scale">
+          <i class="fa-solid fa-cash-register text-sm"></i>
+          <span class="text-[10px] mt-1" data-i18n="navPos">POS</span>
+        </button>
+        <button type="button" onclick="switchTab('tips')" id="nav-tips" class="nav-btn relative flex flex-col items-center justify-center py-2 rounded-2xl t-muted font-semibold tap-scale">
+          <i class="fa-solid fa-hand-holding-dollar text-sm"></i>
+          <span class="text-[10px] mt-1" data-i18n="navTips">Tips</span>
+          <span id="navTipBadge" class="hidden absolute top-1 right-2.5 px-1 min-w-[16px] h-4 rounded-full bg-rose-500 text-white text-[9px] font-black flex items-center justify-center num">!</span>
+        </button>
+        <button type="button" onclick="switchTab('payroll')" id="nav-payroll" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl t-muted font-semibold tap-scale">
+          <i class="fa-solid fa-scale-balanced text-sm"></i>
+          <span class="text-[10px] mt-1" data-i18n="navWeekly">Weekly</span>
+        </button>
+        <button type="button" onclick="switchTab('owner')" id="nav-owner" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl t-muted font-semibold tap-scale">
+          <i class="fa-solid fa-wallet text-sm"></i>
+          <span class="text-[10px] mt-1" data-i18n="navWallet">Wallet</span>
+        </button>
+        <button type="button" onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl t-muted font-semibold tap-scale">
+          <i class="fa-solid fa-sliders text-sm"></i>
+          <span class="text-[10px] mt-1" data-i18n="navSetup">Setup</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- ==========================================
+       APPLICATION LOGIC & STATE ENGINE
+       (100% Preserved Business Logic + Upgraded UX)
+       ========================================== -->
+  <script>
+    const STORAGE_KEY = 'zila_salon_app_v1';
+    const PREFS_KEY = 'zila_salon_prefs_v2';
+
+    const DEFAULT_STATE = {
+      employees: [
+        { id: 'emp_barber_1', name: 'ባርበር 1 / Barber 1', role: 'barber', commissionPct: 60, monthlySalary: 0 },
+        { id: 'emp_barber_2', name: 'ባርበር 2 / Barber 2', role: 'barber', commissionPct: 50, monthlySalary: 0 },
+        { id: 'emp_washer_1', name: 'አጣቢ 1 / Washer 1', role: 'washer', commissionPct: 0, monthlySalary: 6000 },
+        { id: 'emp_washer_2', name: 'አጣቢ 2 / Washer 2', role: 'washer', commissionPct: 0, monthlySalary: 6000 }
+      ],
+      services: [
+        { id: 'srv_adult_cut', nameEn: 'Adult Regular Haircut', nameAm: 'መደበኛ የፀጉር ቁርጥ', price: 300, category: 'adult', rule: 'commission' },
+        { id: 'srv_beard_trim', nameEn: 'Beard Trim / Shave', nameAm: 'ፂም መላጨት / ማስተካከል', price: 200, category: 'adult', rule: 'commission' },
+        { id: 'srv_hair_wash', nameEn: 'Adult Hair Wash', nameAm: 'የፀጉር እጥበት', price: 150, category: 'house', rule: 'house100' },
+        { id: 'srv_hair_beard_dye', nameEn: 'Hair or Beard Dye', nameAm: 'የፀጉር ወይም የፂም ቀለም', price: 450, category: 'house', rule: 'house100' },
+        { id: 'srv_facial_steam', nameEn: 'Facial Steam Only', nameAm: 'የፊት ስቲም ብቻ', price: 300, category: 'steam', rule: 'commission' },
+        { id: 'srv_steam_scrub', nameEn: 'Steam + Facial Scrub', nameAm: 'ስቲም እና የፊት እስክራብ', price: 600, category: 'steam', rule: 'commission' },
+        { id: 'srv_full_facial', nameEn: 'Full Facial + Steam + Mask', nameAm: 'ሙሉ የፊት ትሪትመንት', price: 1000, category: 'steam', rule: 'commission' },
+        { id: 'srv_hair_steam', nameEn: 'Hair Steam Treatment', nameAm: 'የፀጉር ስቲም ትሪትመንት', price: 500, category: 'steam', rule: 'commission' },
+        { id: 'srv_kids_cut', nameEn: 'Kids Haircut', nameAm: 'መደበኛ የልጆች ቁርጥ', price: 200, category: 'kids', rule: 'commission' },
+        { id: 'srv_kids_style', nameEn: 'Kids Hair Style/Design', nameAm: 'የልጆች ስታይል ቁርጥ', price: 300, category: 'kids', rule: 'commission' },
+        { id: 'srv_kids_wash', nameEn: 'Kids Hair Wash', nameAm: 'የልጆች የፀጉር እጥበት', price: 120, category: 'house', rule: 'house100' },
+        { id: 'srv_vip_steam', nameEn: 'VIP Steam Package', nameAm: 'VIP ስቲም ፓኬጅ', price: 1000, category: 'vip', rule: 'commission' }
+      ],
+      transactions: [],
+      payoutHistory: [],
+      expenses: []
+    };
+
+    const I18N = {
+      bi: {
+        navPos: 'POS / ሽያጭ', navTips: 'Tips / ቲፕ', navWeekly: 'Weekly / ክፍፍል', navWallet: 'Wallet / ሂሳብ', navSetup: 'Setup / ዋጋ',
+        stripToday: 'ዛሬ / Today', step1Short: 'Staff', step2Short: 'Services', step3Short: 'Pay & Tip', step4Short: 'Save',
+        step1Title: 'ባርበር እና አጣቢ ይምረጡ', step1Sub: 'Select Barber & Washer',
+        step2Title: 'አገልግሎቶችን ይምረጡ', step2Sub: 'Tap services to add to bill',
+        step3Title: 'የክፍያ መንገድ እና ቲፕ', step3Sub: 'Payment Channel & Optional Tips',
+        step4Title: 'ማጠቃለያ እና መመዝገቢያ'
+      },
+      am: {
+        navPos: 'ሽያጭ', navTips: 'ቲፕ', navWeekly: 'ክፍፍል', navWallet: 'ሂሳብ', navSetup: 'ማስተካከያ',
+        stripToday: 'የዛሬ ጠቅላላ', step1Short: 'ባርበር', step2Short: 'አገልግሎት', step3Short: 'ክፍያ', step4Short: 'መዝግብ',
+        step1Title: 'ባርበር እና አጣቢ ይምረጡ', step1Sub: 'ፀጉር ቆራጭ እና አጣቢ',
+        step2Title: 'አገልግሎቶችን ይምረጡ', step2Sub: 'የሚሰጠውን አገልግሎት ይጫኑ',
+        step3Title: 'የክፍያ መንገድ እና ቲፕ', step3Sub: 'ቴሌብር፣ ንግድ ባንክ ወይም ጥሬ ገንዘብ',
+        step4Title: 'ማጠቃለያ እና መመዝገቢያ'
+      },
+      en: {
+        navPos: 'POS', navTips: 'Tips', navWeekly: 'Weekly', navWallet: 'Wallet', navSetup: 'Setup',
+        stripToday: 'Today Total', step1Short: 'Staff', step2Short: 'Services', step3Short: 'Pay & Tip', step4Short: 'Save',
+        step1Title: 'Select Barber & Washer', step1Sub: 'Assign staff for this customer',
+        step2Title: 'Select Services', step2Sub: 'Tap cards to build the bill',
+        step3Title: 'Payment & Tips', step3Sub: 'Telebirr, CBE, Cash or Split',
+        step4Title: 'Summary & Complete Sale'
+      }
+    };
+
+    const PAYMENT_META = {
+      telebirr: { label: 'Telebirr / ቴሌብር', short: 'Telebirr', icon: '📱', badgeClass: 'bg-cyan-500/15 t-cyan border-cyan-500/30' },
+      cbe: { label: 'CBE / ንግድ ባንክ', short: 'CBE Bank', icon: '🏦', badgeClass: 'bg-purple-500/15 t-purple border-purple-500/30' },
+      cash: { label: 'Cash / ጥሬ ገንዘብ', short: 'Cash', icon: '💵', badgeClass: 'bg-emerald-500/15 t-emerald border-emerald-500/30' },
+      other: { label: 'Other Bank / ሌላ ባንክ', short: 'Other Bank', icon: '💳', badgeClass: 'bg-amber-500/15 t-gold border-amber-500/30' },
+      split: { label: 'Split / ቅይጥ ክፍያ', short: 'Split Pay', icon: '⚖️', badgeClass: 'bg-pink-500/15 text-pink-400 border-pink-500/30' }
+    };
+
+    let state = loadState();
+    let prefs = loadPrefs();
+    let currentTab = 'pos';
+    let posCategoryFilter = 'all';
+    let selectedServicesCart = [];
+    let selectedBarberId = '';
+    let selectedWasherId = '';
+    let selectedPaymentMethod = 'telebirr';
+    let txPaymentFilter = 'all';
+    let tipFilterMode = 'all';
+    let ownerPeriodFilter = 'all';
+    let isCheckoutSectionVisible = false;
+    let pendingConfirmAction = null;
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(PREFS_KEY);
+        if (!raw) return { theme: 'dark', lang: 'bi' };
+        return JSON.parse(raw);
+      } catch (e) {
+        return { theme: 'dark', lang: 'bi' };
+      }
+    }
+
+    function savePrefs() {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+      applyThemeAndLang();
+    }
+
+    function applyThemeAndLang() {
+      const htmlEl = document.documentElement;
+      const iconEl = document.getElementById('themeToggleIcon');
+      const metaTheme = document.getElementById('metaThemeColor');
+
+      if (prefs.theme === 'light') {
+        htmlEl.classList.remove('dark');
+        if (iconEl) iconEl.className = 'fa-solid fa-moon text-xs';
+        if (metaTheme) metaTheme.setAttribute('content', '#f4f6f9');
+      } else {
+        htmlEl.classList.add('dark');
+        if (iconEl) iconEl.className = 'fa-solid fa-sun text-xs';
+        if (metaTheme) metaTheme.setAttribute('content', '#090b10');
+      }
+
+      const langLabel = document.getElementById('langToggleLabel');
+      if (langLabel) {
+        langLabel.textContent = prefs.lang === 'bi' ? 'አማ+EN' : (prefs.lang === 'am' ? 'አማርኛ' : 'EN');
+      }
+
+      // Apply full-app UI translations
+      const dict = I18N[prefs.lang] || I18N.bi;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    function toggleThemeMode() {
+      prefs.theme = prefs.theme === 'dark' ? 'light' : 'dark';
+      savePrefs();
+      showToast(prefs.theme === 'dark' ? 'Dark Atelier Mode' : 'Daylight Mode Active');
+    }
+
+    function cycleLanguageMode() {
+      const order = ['bi', 'am', 'en'];
+      prefs.lang = order[(order.indexOf(prefs.lang) + 1) % order.length];
+      savePrefs();
+      renderAll();
+      showToast(prefs.lang === 'bi' ? 'ቋንቋ፡ አማርኛ + English' : (prefs.lang === 'am' ? 'ቋንቋ፡ አማርኛ ብቻ' : 'Language: English'));
+    }
+
+    function formatSrvTitle(srv) {
+      if (prefs.lang === 'am') return { primary: srv.nameAm || srv.nameEn, secondary: '' };
+      if (prefs.lang === 'en') return { primary: srv.nameEn || srv.nameAm, secondary: '' };
+      return { primary: srv.nameAm || srv.nameEn, secondary: srv.nameEn || '' };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        let employees = parsed.employees && parsed.employees.length ? parsed.employees : JSON.parse(JSON.stringify(DEFAULT_STATE.employees));
+
+        const washers = employees.filter(e => e.role === 'washer');
+        if (washers.length === 1 && (washers[0].name === 'አጣቢ / Washer' || washers[0].id === 'emp_washer_1')) {
+          washers[0].name = 'አጣቢ 1 / Washer 1';
+          if (!employees.some(e => e.id === 'emp_washer_2')) {
+            employees.push({ id: 'emp_washer_2', name: 'አጣቢ 2 / Washer 2', role: 'washer', commissionPct: 0, monthlySalary: 6000 });
+          }
+        }
+
+        return {
+          employees,
+          services: parsed.services && parsed.services.length ? parsed.services : DEFAULT_STATE.services,
+          transactions: parsed.transactions || [],
+          payoutHistory: parsed.payoutHistory || [],
+          expenses: parsed.expenses || []
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function formatETB(num) {
+      const n = Number(num) || 0;
+      return n.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' ETB';
+    }
+
+    function formatShortETB(num) {
+      const n = Number(num) || 0;
+      return n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+    }
+
+    function playSuccessFeedback() {
+      try {
+        if (navigator.vibrate) navigator.vibrate([30, 35, 50]);
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.07, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.24);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    function getPaymentBadgeHTML(method) {
+      const m = PAYMENT_META[method] || PAYMENT_META.cash;
+      return `<span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-lg border ${m.badgeClass}">${m.icon} ${m.short}</span>`;
+    }
+
+    function getTxChannelBreakdown(tx) {
+      const result = {
+        service: { telebirr: 0, cbe: 0, cash: 0, other: 0 },
+        tips: { telebirr: 0, cbe: 0, cash: 0, other: 0 },
+        total: { telebirr: 0, cbe: 0, cash: 0, other: 0 }
+      };
+      const srvTotal = Number(tx.serviceTotal) || 0;
+      const pm = tx.paymentMethod || 'cash';
+
+      if (pm === 'split' && tx.splitBreakdown) {
+        result.service.telebirr += Number(tx.splitBreakdown.telebirr) || 0;
+        result.service.cbe += Number(tx.splitBreakdown.cbe) || 0;
+        result.service.cash += Number(tx.splitBreakdown.cash) || 0;
+        result.service.other += Number(tx.splitBreakdown.other) || 0;
+      } else {
+        const key = ['telebirr', 'cbe', 'cash', 'other'].includes(pm) ? pm : 'cash';
+        result.service[key] += srvTotal;
+      }
+
+      const bTip = Number(tx.barberTip) || 0;
+      if (bTip > 0) {
+        const bCh = (tx.barberTipChannel && tx.barberTipChannel !== 'same') ? tx.barberTipChannel : (pm === 'split' ? 'cash' : pm);
+        result.tips[['telebirr', 'cbe', 'cash', 'other'].includes(bCh) ? bCh : 'cash'] += bTip;
+      }
+
+      const wTip = Number(tx.washerTip) || 0;
+      if (wTip > 0) {
+        const wCh = (tx.washerTipChannel && tx.washerTipChannel !== 'same') ? tx.washerTipChannel : (pm === 'split' ? 'cash' : pm);
+        result.tips[['telebirr', 'cbe', 'cash', 'other'].includes(wCh) ? wCh : 'cash'] += wTip;
+      }
+
+      ['telebirr', 'cbe', 'cash', 'other'].forEach(k => {
+        result.total[k] = result.service[k] + result.tips[k];
+      });
+      return result;
+    }
+
+    function ensureDefaultPosStaff() {
+      const barbers = state.employees.filter(e => e.role === 'barber');
+      const washers = state.employees.filter(e => e.role === 'washer');
+      if (!selectedBarberId && barbers.length > 0) selectedBarberId = barbers[0].id;
+      if (!selectedWasherId && washers.length > 0) selectedWasherId = washers[0].id;
+    }
+
+    // ==========================================
+    // NAVIGATION, MODALS & SAFEGUARD CONFIRMATION
+    // ==========================================
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      const activeSection = document.getElementById('tab-' + tabId);
+      if (activeSection) activeSection.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.className = 'nav-btn relative flex flex-col items-center justify-center py-2 rounded-2xl t-muted font-semibold tap-scale';
+      });
+      const activeBtn = document.getElementById('nav-' + tabId);
+      if (activeBtn) {
+        activeBtn.className = 'nav-btn relative flex flex-col items-center justify-center py-2 rounded-2xl t-gold bg-amber-500/15 font-extrabold tap-scale';
+      }
+
+      updateFloatingDockVisibility();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    function scrollToPosStep(stepElementId) {
+      const el = document.getElementById(stepElementId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function openHelpModal() {
+      document.getElementById('helpModal')?.classList.remove('hidden');
+    }
+    function closeHelpModal() {
+      document.getElementById('helpModal')?.classList.add('hidden');
+    }
+
+    function openConfirmModal(title, desc, btnLabel, callback) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalDesc').textContent = desc;
+      document.getElementById('confirmModalActionBtn').textContent = btnLabel;
+      pendingConfirmAction = callback;
+      document.getElementById('confirmActionModal')?.classList.remove('hidden');
+    }
+    function closeConfirmModal() {
+      pendingConfirmAction = null;
+      document.getElementById('confirmActionModal')?.classList.add('hidden');
+    }
+    function executePendingConfirmAction() {
+      if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+      closeConfirmModal();
+    }
+
+    function openResetConfirmModal() {
+      openConfirmModal(
+        'Factory Reset All Data?',
+        'This clears all recorded sales and restores default Zila Salon services & staff.',
+        'Yes, Reset All',
+        confirmFactoryReset
+      );
+    }
+
+    function confirmFactoryReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      selectedServicesCart = [];
+      selectedBarberId = '';
+      selectedWasherId = '';
+      ensureDefaultPosStaff();
+      saveState();
+      showToast('All data reset to default');
+    }
+
+    function updateFloatingDockVisibility() {
+      const dock = document.getElementById('stickyCheckoutDock');
+      if (!dock) return;
+      if (currentTab === 'pos' && selectedServicesCart.length > 0 && !isCheckoutSectionVisible) {
+        dock.classList.remove('hidden');
+      } else {
+        dock.classList.add('hidden');
+      }
+    }
+
+    function setupSmartDockObserver() {
+      const step4 = document.getElementById('pos-step-4');
+      if (!step4 || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver((entries) => {
+        isCheckoutSectionVisible = entries[0]?.isIntersecting || false;
+        updateFloatingDockVisibility();
+      }, { threshold: 0.15 });
+      obs.observe(step4);
+    }
+
+    function toggleExpenseDrawer() {
+      const body = document.getElementById('expenseDrawerBody');
+      const chev = document.getElementById('expenseDrawerChevron');
+      if (!body) return;
+      const hidden = body.classList.toggle('hidden');
+      if (chev) chev.className = hidden ? 'fa-solid fa-chevron-down text-xs t-muted' : 'fa-solid fa-chevron-up text-xs t-gold';
+    }
+
+    // ==========================================
+    // POS STAFF, SERVICES, PAYMENT & CART LOGIC
+    // ==========================================
+    function selectPosBarber(id) {
+      selectedBarberId = id;
+      renderPosStaffSelectors();
+      updateLiveCalculation();
+    }
+
+    function selectPosWasher(id) {
+      selectedWasherId = (selectedWasherId === id) ? '' : id;
+      renderPosStaffSelectors();
+      updateLiveCalculation();
+    }
+
+    function quickJumpToAddStaff() {
+      switchTab('settings');
+      switchSettingsSubTab('staff');
+      document.getElementById('empName')?.focus();
+    }
+
+    function getNextStaffDefaultName(role) {
+      const count = state.employees.filter(e => e.role === role).length + 1;
+      return role === 'barber' ? `ባርበር ${count} / Barber ${count}` : `አጣቢ ${count} / Washer ${count}`;
+    }
+
+    function fillNextStaffName(role) {
+      const roleSelect = document.getElementById('empRole');
+      if (roleSelect) roleSelect.value = role;
+      toggleEmpCompFields(false);
+      const nameInput = document.getElementById('empName');
+      if (nameInput) nameInput.value = getNextStaffDefaultName(role);
+    }
+
+    function renderPosStaffSelectors() {
+      ensureDefaultPosStaff();
+      const barbers = state.employees.filter(e => e.role === 'barber');
+      const washers = state.employees.filter(e => e.role === 'washer');
+
+      const barberListEl = document.getElementById('posBarberList');
+      if (barberListEl) {
+        barberListEl.innerHTML = barbers.map(b => {
+          const active = b.id === selectedBarberId;
+          return `
+            <button type="button" onclick="selectPosBarber('${b.id}')" class="p-3 rounded-2xl text-left tap-scale touch-min transition-all ${
+              active
+                ? 'border-2 border-amber-500 bg-amber-500/12 shadow-sm'
+                : 'surf-subtle'
+            }">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-black t-main truncate">${b.name}</span>
+                ${active ? '<i class="fa-solid fa-circle-check t-gold text-xs shrink-0"></i>' : '<i class="fa-regular fa-circle t-muted text-xs shrink-0"></i>'}
+              </div>
+              <span class="text-[10px] font-bold t-gold num block mt-1">${b.commissionPct}% Share • ${100 - b.commissionPct}% House</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const noWasherBtn = document.getElementById('noWasherBtn');
+      if (noWasherBtn) {
+        const noneActive = !selectedWasherId;
+        noWasherBtn.className = noneActive
+          ? 'px-2.5 py-1 rounded-xl border-2 border-sky-500 bg-sky-500/15 t-sky text-[10px] font-extrabold tap-scale'
+          : 'px-2.5 py-1 rounded-xl surf-subtle t-muted text-[10px] font-bold tap-scale';
+      }
+
+      const washerListEl = document.getElementById('posWasherList');
+      if (washerListEl) {
+        washerListEl.innerHTML = washers.map(w => {
+          const active = w.id === selectedWasherId;
+          return `
+            <button type="button" onclick="selectPosWasher('${w.id}')" class="p-3 rounded-2xl text-left tap-scale touch-min transition-all ${
+              active
+                ? 'border-2 border-sky-500 bg-sky-500/12 shadow-sm'
+                : 'surf-subtle'
+            }">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-black t-main truncate">${w.name}</span>
+                ${active ? '<i class="fa-solid fa-circle-check t-sky text-xs shrink-0"></i>' : '<i class="fa-regular fa-circle t-muted text-xs shrink-0"></i>'}
+              </div>
+              <span class="text-[10px] font-bold t-sky num block mt-1">${formatShortETB(w.monthlySalary || 6000)} ETB/mo • Tips</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const activeBarber = state.employees.find(e => e.id === selectedBarberId);
+      const activeWasher = state.employees.find(e => e.id === selectedWasherId);
+      const summaryText = `${activeBarber ? '✂️ ' + activeBarber.name : 'No Barber'}${activeWasher ? ' • 🚿 ' + activeWasher.name : ''}`;
+      const sheetSumEl = document.getElementById('sheetStaffSummary');
+      if (sheetSumEl) sheetSumEl.textContent = summaryText;
+    }
+
+    function filterPosServices(cat) {
+      posCategoryFilter = cat;
+      ['all', 'adult', 'kids', 'steam', 'house', 'vip'].forEach(c => {
+        const btn = document.getElementById('cat-' + c);
+        if (!btn) return;
+        btn.className = c === cat
+          ? 'shrink-0 px-3.5 py-2 rounded-xl gold-gradient font-extrabold text-xs tap-scale'
+          : 'shrink-0 px-3.5 py-2 rounded-xl surf-subtle t-sub font-bold text-xs tap-scale';
+      });
+      renderPosServiceGrid();
+    }
+
+    function toggleServiceInCart(serviceId) {
+      const idx = selectedServicesCart.findIndex(item => item.serviceId === serviceId);
+      if (idx > -1) {
+        selectedServicesCart.splice(idx, 1);
+      } else {
+        const srv = state.services.find(s => s.id === serviceId);
+        if (srv) {
+          selectedServicesCart.push({
+            serviceId: srv.id,
+            nameEn: srv.nameEn,
+            nameAm: srv.nameAm,
+            price: Number(srv.price) || 0,
+            rule: srv.rule || 'commission'
+          });
+        }
+      }
+      renderPosServiceGrid();
+      updateLiveCalculation();
+      updateFloatingDockVisibility();
+    }
+
+    function adjustCartItemPrice(serviceId, delta, event) {
+      if (event) event.stopPropagation();
+      const item = selectedServicesCart.find(i => i.serviceId === serviceId);
+      if (!item) return;
+      item.price = Math.max(0, (Number(item.price) || 0) + delta);
+      renderPosServiceGrid();
+      updateLiveCalculation();
+    }
+
+    function updateCartItemCustomPrice(serviceId, val, event) {
+      if (event) event.stopPropagation();
+      const item = selectedServicesCart.find(i => i.serviceId === serviceId);
+      if (!item) return;
+      item.price = Math.max(0, Number(val) || 0);
+      updateLiveCalculation();
+    }
+
+    function clearSelectedServices() {
+      selectedServicesCart = [];
+      renderPosServiceGrid();
+      updateLiveCalculation();
+      updateFloatingDockVisibility();
+    }
+
+    function renderPosServiceGrid() {
+      const grid = document.getElementById('posServiceGrid');
+      if (!grid) return;
+
+      const filtered = state.services.filter(s => {
+        if (posCategoryFilter === 'all') return true;
+        if (posCategoryFilter === 'house') return s.rule === 'house100' || s.category === 'house';
+        return s.category === posCategoryFilter;
+      });
+
+      grid.innerHTML = filtered.map(srv => {
+        const cartItem = selectedServicesCart.find(i => i.serviceId === srv.id);
+        const isSelected = !!cartItem;
+        const displayPrice = isSelected ? cartItem.price : srv.price;
+        const titles = formatSrvTitle(srv);
+        const isHouse100 = srv.rule === 'house100';
+
+        return `
+          <div onclick="toggleServiceInCart('${srv.id}')" class="p-3 rounded-2xl cursor-pointer transition-all tap-scale flex flex-col justify-between ${
+            isSelected
+              ? 'border-2 border-amber-500 bg-amber-500/12 shadow-sm'
+              : 'surf-subtle'
+          }">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1.5">
+                <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-md ${
+                  isHouse100
+                    ? 'bg-emerald-500/15 t-emerald'
+                    : 'bg-amber-500/15 t-gold'
+                }">
+                  ${isHouse100 ? '🏠 100% ቤት' : '✂️ Shared'}
+                </span>
+                ${
+                  isSelected
+                    ? '<span class="w-5 h-5 rounded-full gold-gradient flex items-center justify-center text-[10px] font-black"><i class="fa-solid fa-check"></i></span>'
+                    : '<span class="w-5 h-5 rounded-full surf-card t-muted flex items-center justify-center text-[10px]">+</span>'
+                }
+              </div>
+              <h4 class="text-xs font-black t-main leading-snug">${titles.primary}</h4>
+              ${titles.secondary ? `<p class="text-[10px] t-muted font-medium truncate mt-0.5">${titles.secondary}</p>` : ''}
+            </div>
+
+            <div class="mt-2.5 pt-2 border-t b-divider">
+              ${
+                isSelected
+                  ? `
+                    <div class="flex items-center justify-between gap-1" onclick="event.stopPropagation()">
+                      <button type="button" onclick="adjustCartItemPrice('${srv.id}', -25, event)" class="w-8 h-8 rounded-xl surf-card t-rose text-[10px] font-black tap-scale">-25</button>
+                      <input type="number" value="${displayPrice}" oninput="updateCartItemCustomPrice('${srv.id}', this.value, event)" class="w-14 text-center surf-input rounded-xl py-1.5 text-xs font-black t-gold num" />
+                      <button type="button" onclick="adjustCartItemPrice('${srv.id}', 25, event)" class="w-8 h-8 rounded-xl surf-card t-emerald text-[10px] font-black tap-scale">+25</button>
+                    </div>
+                  `
+                  : `<div class="text-sm font-black t-gold num">${formatETB(displayPrice)}</div>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectPaymentMethod(method) {
+      selectedPaymentMethod = method;
+      const methods = ['telebirr', 'cbe', 'cash', 'other', 'split'];
+      const colorMap = {
+        telebirr: 'border-2 border-cyan-500 bg-cyan-500/12',
+        cbe: 'border-2 border-purple-500 bg-purple-500/12',
+        cash: 'border-2 border-emerald-500 bg-emerald-500/12',
+        other: 'border-2 border-amber-500 bg-amber-500/12',
+        split: 'border-2 border-pink-500 bg-pink-500/12'
+      };
+
+      methods.forEach(m => {
+        const btn = document.getElementById('paybtn-' + m);
+        if (!btn) return;
+        const spanCol = m === 'split' ? 'col-span-2 ' : '';
+        const icon = btn.querySelector('i');
+        if (m === method) {
+          btn.className = `${spanCol}p-3 rounded-2xl ${colorMap[m]} text-left tap-scale touch-min`;
+          if (icon) icon.className = 'fa-solid fa-circle-check t-gold text-xs';
+        } else {
+          btn.className = `${spanCol}p-3 rounded-2xl surf-subtle text-left tap-scale touch-min`;
+          if (icon) icon.className = 'fa-regular fa-circle t-muted text-xs';
+        }
+      });
+
+      const badge = document.getElementById('activePaymentBadge');
+      if (badge && PAYMENT_META[method]) {
+        badge.className = `text-[10px] font-extrabold px-2.5 py-1 rounded-xl border shrink-0 ${PAYMENT_META[method].badgeClass}`;
+        badge.textContent = `${PAYMENT_META[method].icon} ${PAYMENT_META[method].short}`;
+      }
+
+      const splitBox = document.getElementById('splitPaymentInputsBox');
+      if (splitBox) {
+        splitBox.classList.toggle('hidden', method !== 'split');
+        if (method === 'split') updateSplitStatus();
+      }
+    }
+
+    function setQuickTip(inputId, amount) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      input.value = amount > 0 ? amount : '';
+      updateLiveCalculation();
+    }
+
+    function autoBalanceSplit() {
+      const srvTotal = selectedServicesCart.reduce((acc, s) => acc + (Number(s.price) || 0), 0);
+      const t = Number(document.getElementById('splitTelebirrInput')?.value) || 0;
+      const cbe = Number(document.getElementById('splitCbeInput')?.value) || 0;
+      const oth = Number(document.getElementById('splitOtherInput')?.value) || 0;
+      const rem = Math.max(0, srvTotal - (t + cbe + oth));
+      const cashEl = document.getElementById('splitCashInput');
+      if (cashEl) cashEl.value = rem;
+      updateSplitStatus();
+    }
+
+    function updateSplitStatus() {
+      const srvTotal = selectedServicesCart.reduce((acc, s) => acc + (Number(s.price) || 0), 0);
+      const t = Number(document.getElementById('splitTelebirrInput')?.value) || 0;
+      const cbe = Number(document.getElementById('splitCbeInput')?.value) || 0;
+      const cash = Number(document.getElementById('splitCashInput')?.value) || 0;
+      const oth = Number(document.getElementById('splitOtherInput')?.value) || 0;
+      const diff = srvTotal - (t + cbe + cash + oth);
+
+      const hint = document.getElementById('splitBalanceHint');
+      if (!hint) return;
+      if (diff === 0) {
+        hint.className = 'text-[11px] font-extrabold t-emerald';
+        hint.textContent = `✅ Matches service bill (${formatETB(srvTotal)})`;
+      } else if (diff > 0) {
+        hint.className = 'text-[11px] font-extrabold t-gold';
+        hint.textContent = `⚠️ Remaining: ${formatETB(diff)}`;
+      } else {
+        hint.className = 'text-[11px] font-extrabold t-rose';
+        hint.textContent = `⚠️ Over by: ${formatETB(Math.abs(diff))}`;
+      }
+    }
+
+    function updateLiveCalculation() {
+      ensureDefaultPosStaff();
+      const barber = state.employees.find(e => e.id === selectedBarberId);
+      const barberPct = barber ? (Number(barber.commissionPct) || 0) : 0;
+
+      let house100Total = 0;
+      let sharedPoolTotal = 0;
+      selectedServicesCart.forEach(item => {
+        const p = Number(item.price) || 0;
+        if (item.rule === 'house100') house100Total += p;
+        else sharedPoolTotal += p;
+      });
+
+      const serviceTotal = house100Total + sharedPoolTotal;
+      const barberShare = Math.round((sharedPoolTotal * barberPct) / 100);
+      const totalOwnerShare = house100Total + (sharedPoolTotal - barberShare);
+
+      const barberTip = Number(document.getElementById('posBarberTipInput')?.value) || 0;
+      const washerTip = Number(document.getElementById('posWasherTipInput')?.value) || 0;
+      const totalTips = barberTip + washerTip;
+      const grandTotal = serviceTotal + totalTips;
+
+      const clearBtn = document.getElementById('clearCartBtn');
+      if (clearBtn) clearBtn.classList.toggle('hidden', selectedServicesCart.length === 0);
+
+      const subEl = document.getElementById('inlineServiceSubtotal');
+      if (subEl) subEl.textContent = formatETB(serviceTotal);
+
+      const inlineCart = document.getElementById('inlineCartItemsList');
+      if (inlineCart) {
+        if (selectedServicesCart.length === 0) {
+          inlineCart.innerHTML = `<div class="text-[11px] t-muted py-1">Tap any service above (or enter a tip-only record below).</div>`;
+        } else {
+          inlineCart.innerHTML = selectedServicesCart.map(item => `
+            <div class="flex items-center justify-between surf-subtle px-3 py-2 rounded-xl text-xs">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-[10px]">${item.rule === 'house100' ? '🏠' : '✂️'}</span>
+                <span class="font-bold t-main truncate">${item.nameAm || item.nameEn}</span>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span class="font-black t-gold num">${formatETB(item.price)}</span>
+                <button type="button" onclick="toggleServiceInCart('${item.serviceId}')" class="w-6 h-6 rounded-lg bg-rose-500/15 t-rose flex items-center justify-center text-[10px]">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      const setTxt = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      setTxt('previewFormulaNote', `100% House: ${formatShortETB(house100Total)} • Shared: ${formatShortETB(sharedPoolTotal)}`);
+      setTxt('previewGrandTotal', formatETB(grandTotal));
+      setTxt('previewOwnerShare', formatETB(totalOwnerShare));
+      setTxt('previewHouse100Tag', house100Total > 0 ? `+${formatShortETB(house100Total)} Wash/Dye` : `${100 - barberPct}% Shared`);
+      setTxt('previewBarberShare', formatETB(barberShare));
+      setTxt('previewBarberPctTag', `${barberPct}% Split`);
+      setTxt('previewTotalTips', formatETB(totalTips));
+
+      setTxt('dockCountBadge', selectedServicesCart.length);
+      setTxt('dockTotalAmount', formatETB(grandTotal));
+      setTxt('dockOwnerCut', formatETB(totalOwnerShare));
+      setTxt('dockBarberCut', formatETB(barberShare));
+
+      if (selectedPaymentMethod === 'split') updateSplitStatus();
+    }
+
+    function resetPosFormCompletely() {
+      selectedServicesCart = [];
+      ['posBarberTipInput', 'posWasherTipInput', 'posPaymentNote', 'splitTelebirrInput', 'splitCbeInput', 'splitCashInput', 'splitOtherInput'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      renderPosServiceGrid();
+      updateLiveCalculation();
+      updateFloatingDockVisibility();
+    }
+
+    function saveTransaction() {
+      ensureDefaultPosStaff();
+      const barberTip = Number(document.getElementById('posBarberTipInput')?.value) || 0;
+      const washerTip = Number(document.getElementById('posWasherTipInput')?.value) || 0;
+
+      if (selectedServicesCart.length === 0 && barberTip <= 0 && washerTip <= 0) {
+        showToast('⚠️ Select a service or enter a tip first');
+        scrollToPosStep('pos-step-2');
+        return;
+      }
+
+      const barber = state.employees.find(e => e.id === selectedBarberId);
+      const washer = state.employees.find(e => e.id === selectedWasherId);
+      const barberPct = barber ? (Number(barber.commissionPct) || 0) : 0;
+
+      let house100Total = 0, sharedPoolTotal = 0;
+      selectedServicesCart.forEach(item => {
+        const p = Number(item.price) || 0;
+        if (item.rule === 'house100') house100Total += p;
+        else sharedPoolTotal += p;
+      });
+
+      const serviceTotal = house100Total + sharedPoolTotal;
+      const barberShare = Math.round((sharedPoolTotal * barberPct) / 100);
+      const ownerShare = house100Total + (sharedPoolTotal - barberShare);
+
+      let splitBreakdown = null;
+      if (selectedPaymentMethod === 'split') {
+        const t = Number(document.getElementById('splitTelebirrInput')?.value) || 0;
+        const cbe = Number(document.getElementById('splitCbeInput')?.value) || 0;
+        const cash = Number(document.getElementById('splitCashInput')?.value) || 0;
+        const other = Number(document.getElementById('splitOtherInput')?.value) || 0;
+        if (t + cbe + cash + other !== serviceTotal) {
+          showToast('⚠️ Split must equal ' + formatETB(serviceTotal));
+          return;
+        }
+        splitBreakdown = { telebirr: t, cbe, cash, other };
+      }
+
+      const tx = {
+        id: 'tx_' + Date.now(),
+        timestamp: new Date().toISOString(),
+        barberId: barber ? barber.id : '',
+        barberName: barber ? barber.name : 'Unassigned',
+        barberCommissionPct: barberPct,
+        washerId: washer ? washer.id : '',
+        washerName: washer ? washer.name : '',
+        services: JSON.parse(JSON.stringify(selectedServicesCart)),
+        house100Total,
+        sharedPoolTotal,
+        serviceTotal,
+        barberShare,
+        ownerShare,
+        barberTip,
+        barberTipStatus: barberTip > 0 ? (document.getElementById('posBarberTipStatus')?.value || 'unpaid') : 'paid',
+        barberTipChannel: document.getElementById('posBarberTipChannel')?.value || 'same',
+        washerTip,
+        washerTipStatus: washerTip > 0 ? (document.getElementById('posWasherTipStatus')?.value || 'unpaid') : 'paid',
+        washerTipChannel: document.getElementById('posWasherTipChannel')?.value || 'same',
+        paymentMethod: selectedPaymentMethod,
+        splitBreakdown,
+        paymentNote: (document.getElementById('posPaymentNote')?.value || '').trim(),
+        weekSettled: false
+      };
+
+      state.transactions.unshift(tx);
+      resetPosFormCompletely();
+      saveState();
+      playSuccessFeedback();
+      showToast(`Saved ${formatETB(tx.serviceTotal + tx.barberTip + tx.washerTip)} (${PAYMENT_META[tx.paymentMethod]?.short || 'Paid'})`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function requestDeleteTransaction(txId) {
+      openConfirmModal(
+        'Delete Sale Record?',
+        'This will permanently remove this transaction from your revenue and payroll totals.',
+        'Delete Sale',
+        () => {
+          state.transactions = state.transactions.filter(t => t.id !== txId);
+          saveState();
+          showToast('Transaction removed');
+        }
+      );
+    }
+
+    // ==========================================
+    // TODAY'S STRIP & TRANSACTIONS
+    // ==========================================
+    function isTodayISO(isoStr) {
+      if (!isoStr) return false;
+      const d = new Date(isoStr), now = new Date();
+      return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    }
+
+    function filterTxByPayment(filterKey) {
+      txPaymentFilter = filterKey;
+      ['all', 'telebirr', 'cbe', 'cash', 'other', 'unpaid_tips'].forEach(k => {
+        const btn1 = document.getElementById('txpay-' + k);
+        if (btn1) {
+          btn1.className = k === filterKey
+            ? 'shrink-0 px-3 py-1.5 rounded-xl gold-gradient font-extrabold text-[11px]'
+            : 'shrink-0 px-3 py-1.5 rounded-xl surf-subtle t-sub font-bold text-[11px]';
+        }
+        const btn2 = document.getElementById('postxpay-' + k);
+        if (btn2) {
+          btn2.className = k === filterKey
+            ? 'shrink-0 px-3 py-1.5 rounded-xl gold-gradient font-extrabold text-[10px]'
+            : 'shrink-0 px-3 py-1.5 rounded-xl surf-subtle t-sub font-bold text-[10px]';
+        }
+      });
+      renderPosStripAndTodaySales();
+      renderRecentTransactions();
+    }
+
+    function formatTxRowHTML(tx) {
+      const timeStr = new Date(tx.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const dateStr = new Date(tx.timestamp).toLocaleDateString([], { month: 'short', day: 'numeric' });
+      const srvNames = (tx.services || []).map(s => s.nameAm || s.nameEn).join(', ') || 'Tip Only';
+      const totalCollected = (Number(tx.serviceTotal) || 0) + (Number(tx.barberTip) || 0) + (Number(tx.washerTip) || 0);
+
+      let tipBadges = '';
+      if (tx.barberTip > 0) {
+        const isPaid = tx.barberTipStatus === 'paid';
+        tipBadges += `<span class="text-[10px] font-bold px-2 py-0.5 rounded-lg ${isPaid ? 'bg-emerald-500/15 t-emerald' : 'bg-rose-500/15 t-rose'}">✂️ Tip: ${tx.barberTip} (${isPaid ? 'Paid' : 'Unpaid'})</span>`;
+      }
+      if (tx.washerTip > 0) {
+        const isPaid = tx.washerTipStatus === 'paid';
+        tipBadges += `<span class="text-[10px] font-bold px-2 py-0.5 rounded-lg ${isPaid ? 'bg-emerald-500/15 t-emerald' : 'bg-rose-500/15 t-rose'}">🚿 Tip: ${tx.washerTip} (${isPaid ? 'Paid' : 'Unpaid'})</span>`;
+      }
+
+      return `
+        <div class="p-3 rounded-2xl surf-subtle space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${getPaymentBadgeHTML(tx.paymentMethod)}
+                <span class="text-[10px] t-muted font-semibold">${dateStr} • ${timeStr}</span>
+                ${tx.weekSettled ? '<span class="text-[9px] px-1.5 py-0.5 rounded-md bg-emerald-500/15 t-emerald font-bold">Settled</span>' : ''}
+              </div>
+              <p class="text-xs font-extrabold t-main mt-1 truncate">${srvNames}</p>
+              <p class="text-[10px] t-muted num">
+                ✂️ ${tx.barberName} (<b class="t-gold">${tx.barberShare}</b>) • 🏠 <b class="t-emerald">${tx.ownerShare}</b>
+                ${tx.paymentNote ? ` • 📝 <span class="t-cyan">${tx.paymentNote}</span>` : ''}
+              </p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="text-xs font-black t-main num block">${formatETB(totalCollected)}</span>
+              <div class="flex items-center justify-end gap-1.5 mt-1.5">
+                <button type="button" onclick="openSingleTransactionShare('${tx.id}')" class="px-2 py-1 rounded-lg bg-sky-500/15 t-sky text-[10px] font-extrabold tap-scale" title="Share Receipt">
+                  <i class="fa-solid fa-paper-plane"></i> ላክ
+                </button>
+                <button type="button" onclick="requestDeleteTransaction('${tx.id}')" class="w-7 h-7 rounded-lg bg-rose-500/12 t-rose flex items-center justify-center text-[10px] tap-scale" title="Delete">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          ${tipBadges ? `<div class="flex items-center gap-1.5 flex-wrap pt-1.5 border-t b-divider">${tipBadges}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function renderPosStripAndTodaySales() {
+      const todayTxs = state.transactions.filter(tx => isTodayISO(tx.timestamp));
+      let tot = 0, tele = 0, cbe = 0, cash = 0;
+
+      todayTxs.forEach(tx => {
+        const ch = getTxChannelBreakdown(tx);
+        tele += ch.total.telebirr;
+        cbe += ch.total.cbe;
+        cash += ch.total.cash;
+        tot += ch.total.telebirr + ch.total.cbe + ch.total.cash + ch.total.other;
+      });
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = formatShortETB(val); };
+      setTxt('posStripTotal', tot);
+      setTxt('posStripTelebirr', tele);
+      setTxt('posStripCbe', cbe);
+      setTxt('posStripCash', cash);
+
+      const badge = document.getElementById('posTodayCountBadge');
+      if (badge) badge.textContent = todayTxs.length;
+
+      const listEl = document.getElementById('posRecentSalesList');
+      if (!listEl) return;
+
+      const filteredToday = todayTxs.filter(tx => {
+        if (txPaymentFilter === 'all') return true;
+        if (txPaymentFilter === 'unpaid_tips') {
+          return (tx.barberTip > 0 && tx.barberTipStatus === 'unpaid') || (tx.washerTip > 0 && tx.washerTipStatus === 'unpaid');
+        }
+        if (tx.paymentMethod === 'split' && tx.splitBreakdown) {
+          return (Number(tx.splitBreakdown[txPaymentFilter]) || 0) > 0;
+        }
+        return tx.paymentMethod === txPaymentFilter;
+      });
+
+      if (filteredToday.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-6 surf-subtle rounded-2xl"><i class="fa-solid fa-receipt text-xl t-muted mb-1.5 block"></i><span class="text-xs t-muted font-semibold">No sales recorded today yet.</span></div>`;
+      } else {
+        listEl.innerHTML = filteredToday.slice(0, 8).map(formatTxRowHTML).join('');
+      }
+    }
+
+    // ==========================================
+    // TAB 2: TIPS TRACKER
+    // ==========================================
+    function markAllEmployeeTipsPaid(empId, role) {
+      let count = 0;
+      state.transactions.forEach(tx => {
+        if (role === 'barber' && tx.barberId === empId && tx.barberTip > 0 && tx.barberTipStatus === 'unpaid') {
+          tx.barberTipStatus = 'paid'; count++;
+        }
+        if (role === 'washer' && tx.washerId === empId && tx.washerTip > 0 && tx.washerTipStatus === 'unpaid') {
+          tx.washerTipStatus = 'paid'; count++;
+        }
+      });
+      if (count > 0) {
+        saveState();
+        playSuccessFeedback();
+        showToast('Marked all unpaid tips as PAID');
+      }
+    }
+
+    function toggleSingleTipStatus(txId, role) {
+      const tx = state.transactions.find(t => t.id === txId);
+      if (!tx) return;
+      if (role === 'barber') tx.barberTipStatus = tx.barberTipStatus === 'paid' ? 'unpaid' : 'paid';
+      else tx.washerTipStatus = tx.washerTipStatus === 'paid' ? 'unpaid' : 'paid';
+      saveState();
+      showToast('Tip status updated');
+    }
+
+    function filterTipLog(mode) {
+      tipFilterMode = mode;
+      ['all', 'unpaid', 'paid'].forEach(m => {
+        const btn = document.getElementById('tipfilter-' + m);
+        if (!btn) return;
+        btn.className = m === mode
+          ? 'px-2.5 py-1 rounded-lg gold-gradient font-extrabold'
+          : 'px-2.5 py-1 rounded-lg t-muted font-bold';
+      });
+      renderTipTracker();
+    }
+
+    function renderTipTracker() {
+      let totalUnpaidCount = 0, grandUnpaid = 0, grandPaid = 0;
+      state.transactions.forEach(tx => {
+        if (tx.barberTip > 0) {
+          if (tx.barberTipStatus === 'unpaid') { totalUnpaidCount++; grandUnpaid += Number(tx.barberTip); }
+          else grandPaid += Number(tx.barberTip);
+        }
+        if (tx.washerTip > 0) {
+          if (tx.washerTipStatus === 'unpaid') { totalUnpaidCount++; grandUnpaid += Number(tx.washerTip); }
+          else grandPaid += Number(tx.washerTip);
+        }
+      });
+
+      const uEl = document.getElementById('tipsHeroUnpaidTotal');
+      if (uEl) uEl.textContent = formatETB(grandUnpaid);
+      const pEl = document.getElementById('tipsHeroPaidTotal');
+      if (pEl) pEl.textContent = formatETB(grandPaid);
+
+      const navBadge = document.getElementById('navTipBadge');
+      if (navBadge) {
+        navBadge.textContent = totalUnpaidCount;
+        navBadge.classList.toggle('hidden', totalUnpaidCount === 0);
+      }
+
+      const cardsEl = document.getElementById('employeeTipCards');
+      if (cardsEl) {
+        cardsEl.innerHTML = state.employees.map(emp => {
+          let unpaid = 0, paid = 0;
+          state.transactions.forEach(tx => {
+            if (emp.role === 'barber' && tx.barberId === emp.id && tx.barberTip > 0) {
+              if (tx.barberTipStatus === 'unpaid') unpaid += Number(tx.barberTip); else paid += Number(tx.barberTip);
+            }
+            if (emp.role === 'washer' && tx.washerId === emp.id && tx.washerTip > 0) {
+              if (tx.washerTipStatus === 'unpaid') unpaid += Number(tx.washerTip); else paid += Number(tx.washerTip);
+            }
+          });
+
+          return `
+            <div class="surf-card rounded-2xl p-3.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-xs font-black t-main block truncate">${emp.role === 'barber' ? '✂️' : '🚿'} ${emp.name}</span>
+                <div class="flex items-center gap-3 mt-1 text-[11px] num">
+                  <span class="t-rose font-extrabold">Unpaid: ${formatETB(unpaid)}</span>
+                  <span class="t-emerald font-bold">Paid: ${formatETB(paid)}</span>
+                </div>
+              </div>
+              ${
+                unpaid > 0
+                  ? `<button type="button" onclick="markAllEmployeeTipsPaid('${emp.id}', '${emp.role}')" class="px-3.5 py-2.5 rounded-xl emerald-gradient font-black text-xs tap-scale shrink-0">Pay ${formatShortETB(unpaid)}</button>`
+                  : `<span class="px-2.5 py-1.5 rounded-xl bg-emerald-500/12 t-emerald text-[10px] font-extrabold shrink-0">Paid ✓</span>`
+              }
+            </div>
+          `;
+        }).join('');
+      }
+
+      const logEl = document.getElementById('tipLogList');
+      if (!logEl) return;
+
+      const tipEntries = [];
+      state.transactions.forEach(tx => {
+        if (tx.barberTip > 0) tipEntries.push({ txId: tx.id, timestamp: tx.timestamp, empName: tx.barberName, role: 'barber', amount: tx.barberTip, status: tx.barberTipStatus });
+        if (tx.washerTip > 0) tipEntries.push({ txId: tx.id, timestamp: tx.timestamp, empName: tx.washerName || 'Washer', role: 'washer', amount: tx.washerTip, status: tx.washerTipStatus });
+      });
+
+      const filteredTips = tipEntries.filter(item => tipFilterMode === 'all' || item.status === tipFilterMode);
+      if (filteredTips.length === 0) {
+        logEl.innerHTML = `<div class="text-center py-5 text-xs t-muted">No tip records match this filter.</div>`;
+      } else {
+        logEl.innerHTML = filteredTips.map(item => {
+          const isPaid = item.status === 'paid';
+          const dt = new Date(item.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+          return `
+            <div class="p-3 rounded-2xl surf-subtle flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-xs font-extrabold t-main block truncate">${item.role === 'barber' ? '✂️' : '🚿'} ${item.empName}</span>
+                <span class="text-[10px] t-muted">${dt}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs font-black t-sky num">${formatETB(item.amount)}</span>
+                <button type="button" onclick="toggleSingleTipStatus('${item.txId}', '${item.role}')" class="px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold tap-scale ${
+                  isPaid ? 'bg-emerald-500/15 t-emerald' : 'bg-rose-500/15 t-rose'
+                }">
+                  ${isPaid ? '🟢 PAID' : '🔴 Mark Paid'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // ==========================================
+    // TAB 3: WEEKLY COMMISSION & PAYROLL
+    // ==========================================
+    function settleSingleBarberWeek(empId) {
+      const emp = state.employees.find(e => e.id === empId);
+      if (!emp) return;
+      const unsettled = state.transactions.filter(tx => !tx.weekSettled && tx.barberId === empId);
+      if (unsettled.length === 0) {
+        showToast('No unsettled services for ' + emp.name);
+        return;
+      }
+
+      let totalCommission = 0, unpaidTips = 0;
+      unsettled.forEach(tx => {
+        totalCommission += Number(tx.barberShare) || 0;
+        if (tx.barberTip > 0 && tx.barberTipStatus === 'unpaid') {
+          unpaidTips += Number(tx.barberTip) || 0;
+          tx.barberTipStatus = 'paid';
+        }
+        tx.weekSettled = true;
+      });
+
+      const activeAdvances = (state.expenses || []).filter(ex => ex.type === 'advance' && ex.empId === empId && !ex.settled);
+      const advanceDeducted = activeAdvances.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      activeAdvances.forEach(ex => { ex.settled = true; });
+
+      const netPayout = Math.max(0, (totalCommission + unpaidTips) - advanceDeducted);
+      const method = document.getElementById('payrollPayoutMethod')?.value || 'telebirr';
+      state.payoutHistory.unshift({
+        id: 'pay_' + Date.now(),
+        timestamp: new Date().toISOString(),
+        empName: emp.name,
+        commissionPaid: totalCommission,
+        tipsIncluded: unpaidTips,
+        advanceDeducted,
+        totalPaid: netPayout,
+        method
+      });
+
+      saveState();
+      playSuccessFeedback();
+      showToast(`Paid ${formatETB(netPayout)} to ${emp.name}`);
+    }
+
+    function settleWasherMonthlySalary(empId) {
+      const emp = state.employees.find(e => e.id === empId);
+      if (!emp) return;
+      let unpaidTips = 0;
+      state.transactions.forEach(tx => {
+        if (tx.washerId === empId && tx.washerTip > 0 && tx.washerTipStatus === 'unpaid') {
+          unpaidTips += Number(tx.washerTip) || 0;
+          tx.washerTipStatus = 'paid';
+        }
+      });
+
+      const activeAdvances = (state.expenses || []).filter(ex => ex.type === 'advance' && ex.empId === empId && !ex.settled);
+      const advanceDeducted = activeAdvances.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      activeAdvances.forEach(ex => { ex.settled = true; });
+
+      const salary = Number(emp.monthlySalary) || 6000;
+      const netPaid = Math.max(0, salary + unpaidTips - advanceDeducted);
+      const method = document.getElementById('payrollPayoutMethod')?.value || 'telebirr';
+
+      state.payoutHistory.unshift({
+        id: 'pay_' + Date.now(),
+        timestamp: new Date().toISOString(),
+        empName: `${emp.name} (Monthly Salary)`,
+        commissionPaid: salary,
+        tipsIncluded: unpaidTips,
+        advanceDeducted,
+        totalPaid: netPaid,
+        method
+      });
+
+      saveState();
+      playSuccessFeedback();
+      showToast(`Paid ${formatETB(netPaid)} Salary to ${emp.name}`);
+    }
+
+    function settleAllBarbersWeek() {
+      const unsettled = state.transactions.filter(tx => !tx.weekSettled);
+      if (unsettled.length === 0) {
+        showToast('All active week sales are already settled');
+        return;
+      }
+      state.employees.filter(e => e.role === 'barber').forEach(b => settleSingleBarberWeek(b.id));
+    }
+
+    function renderWeeklyPayroll() {
+      const activeTxs = state.transactions.filter(tx => !tx.weekSettled);
+      let activeGross = 0, activeOwner = 0, activeBarbers = 0;
+      const chTotals = { telebirr: 0, cbe: 0, cash: 0, other: 0 };
+
+      activeTxs.forEach(tx => {
+        activeGross += Number(tx.serviceTotal) || 0;
+        activeOwner += Number(tx.ownerShare) || 0;
+        activeBarbers += Number(tx.barberShare) || 0;
+        const ch = getTxChannelBreakdown(tx);
+        chTotals.telebirr += ch.total.telebirr;
+        chTotals.cbe += ch.total.cbe;
+        chTotals.cash += ch.total.cash;
+        chTotals.other += ch.total.other;
+      });
+
+      // Update Visual Split Bar
+      const ownerPct = activeGross > 0 ? Math.round((activeOwner / activeGross) * 100) : 50;
+      const barberPct = activeGross > 0 ? 100 - ownerPct : 50;
+      const oBar = document.getElementById('payrollOwnerBar');
+      const bBar = document.getElementById('payrollBarberBar');
+      if (oBar) oBar.style.width = ownerPct + '%';
+      if (bBar) bBar.style.width = barberPct + '%';
+      const oLbl = document.getElementById('payrollOwnerPctLabel');
+      const bLbl = document.getElementById('payrollBarberPctLabel');
+      if (oLbl) oLbl.textContent = `(${activeGross > 0 ? ownerPct : 0}%)`;
+      if (bLbl) bLbl.textContent = `(${activeGross > 0 ? barberPct : 0}%)`;
+
+      const bannerEl = document.getElementById('payrollSummaryBanner');
+      if (bannerEl) {
+        bannerEl.innerHTML = `
+          <div class="surf-card rounded-2xl p-3.5">
+            <span class="text-[10px] t-muted font-bold block">🏠 Owner Net Share</span>
+            <span class="text-base font-black t-emerald num block mt-0.5">${formatETB(activeOwner)}</span>
+            <span class="text-[10px] t-muted num">From ${formatETB(activeGross)}</span>
+          </div>
+          <div class="surf-card rounded-2xl p-3.5">
+            <span class="text-[10px] t-muted font-bold block">✂️ Barbers Due</span>
+            <span class="text-base font-black t-gold num block mt-0.5">${formatETB(activeBarbers)}</span>
+            <span class="text-[10px] t-muted num">${activeTxs.length} Unsettled Sales</span>
+          </div>
+        `;
+      }
+
+      const chEl = document.getElementById('payrollChannelBreakdown');
+      if (chEl) {
+        chEl.innerHTML = `
+          <div class="surf-subtle p-2 rounded-xl">
+            <span class="text-[9px] t-cyan font-bold block">📱 Telebirr</span>
+            <span class="text-xs font-black t-main num">${formatShortETB(chTotals.telebirr)}</span>
+          </div>
+          <div class="surf-subtle p-2 rounded-xl">
+            <span class="text-[9px] t-purple font-bold block">🏦 CBE</span>
+            <span class="text-xs font-black t-main num">${formatShortETB(chTotals.cbe)}</span>
+          </div>
+          <div class="surf-subtle p-2 rounded-xl">
+            <span class="text-[9px] t-emerald font-bold block">💵 Cash</span>
+            <span class="text-xs font-black t-main num">${formatShortETB(chTotals.cash)}</span>
+          </div>
+          <div class="surf-subtle p-2 rounded-xl">
+            <span class="text-[9px] t-gold font-bold block">💳 Other</span>
+            <span class="text-xs font-black t-main num">${formatShortETB(chTotals.other)}</span>
+          </div>
+        `;
+      }
+
+      const empCardsEl = document.getElementById('payrollEmployeeCards');
+      if (empCardsEl) {
+        empCardsEl.innerHTML = state.employees.map(emp => {
+          const empAdvances = (state.expenses || []).filter(ex => ex.type === 'advance' && ex.empId === emp.id && !ex.settled);
+          const advanceSum = empAdvances.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+
+          if (emp.role === 'barber') {
+            const empTxs = activeTxs.filter(t => t.barberId === emp.id);
+            const sharedBrought = empTxs.reduce((a, b) => a + (Number(b.sharedPoolTotal) || 0), 0);
+            const barberEarned = empTxs.reduce((a, b) => a + (Number(b.barberShare) || 0), 0);
+            const ownerEarned = empTxs.reduce((a, b) => a + (Number(b.ownerShare) || 0), 0);
+            const unpaidTips = empTxs.reduce((a, b) => a + (b.barberTipStatus === 'unpaid' ? (Number(b.barberTip) || 0) : 0), 0);
+            const netDue = Math.max(0, barberEarned + unpaidTips - advanceSum);
+
+            return `
+              <div class="surf-card rounded-3xl p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <h4 class="text-xs font-black t-main truncate">✂️ ${emp.name}</h4>
+                    <span class="text-[10px] t-gold font-bold">${emp.commissionPct}% Barber / ${100 - emp.commissionPct}% Owner</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="openSingleStaffSlipShare('${emp.id}')" class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 t-sky flex items-center justify-center text-xs tap-scale" title="Send Pay Slip">
+                      <i class="fa-brands fa-telegram"></i>
+                    </button>
+                    <button type="button" onclick="settleSingleBarberWeek('${emp.id}')" class="px-3.5 py-2 rounded-xl gold-gradient font-black text-xs tap-scale num">
+                      Pay ${formatShortETB(netDue)}
+                    </button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5 text-center text-[10px] surf-subtle p-2.5 rounded-2xl num">
+                  <div><span class="t-muted block">Shared</span><b class="t-main">${formatShortETB(sharedBrought)}</b></div>
+                  <div><span class="t-muted block">Share</span><b class="t-gold">${formatShortETB(barberEarned)}</b></div>
+                  <div><span class="t-muted block">Advance</span><b class="t-rose">-${formatShortETB(advanceSum)}</b></div>
+                  <div><span class="t-muted block">Owner</span><b class="t-emerald">${formatShortETB(ownerEarned)}</b></div>
+                </div>
+              </div>
+            `;
+          } else {
+            const unpaidWasherTips = state.transactions.reduce((a, b) => a + (b.washerId === emp.id && b.washerTipStatus === 'unpaid' ? (Number(b.washerTip) || 0) : 0), 0);
+            const netWasherPay = Math.max(0, (Number(emp.monthlySalary) || 6000) + unpaidWasherTips - advanceSum);
+            return `
+              <div class="surf-card rounded-3xl p-4 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <h4 class="text-xs font-black t-main truncate">🚿 ${emp.name}</h4>
+                  <span class="text-[11px] t-sky font-bold block num">Salary: ${formatETB(emp.monthlySalary)}</span>
+                  <span class="text-[10px] t-muted num">Tips: <b class="t-sky">${formatShortETB(unpaidWasherTips)}</b> • Adv: <b class="t-rose">-${formatShortETB(advanceSum)}</b></span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="openSingleStaffSlipShare('${emp.id}')" class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 t-sky flex items-center justify-center text-xs tap-scale">
+                    <i class="fa-brands fa-telegram"></i>
+                  </button>
+                  <button type="button" onclick="settleWasherMonthlySalary('${emp.id}')" class="px-3 py-2 rounded-xl bg-sky-500 text-white font-black text-xs tap-scale num">
+                    Pay ${formatShortETB(netWasherPay)}
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+        }).join('');
+      }
+
+      const histEl = document.getElementById('payoutHistoryList');
+      if (histEl) {
+        if (state.payoutHistory.length === 0) {
+          histEl.innerHTML = `<div class="text-center py-4 text-xs t-muted">No weekly settlements recorded yet.</div>`;
+        } else {
+          histEl.innerHTML = state.payoutHistory.slice(0, 10).map(p => `
+            <div class="p-3 rounded-2xl surf-subtle flex items-center justify-between text-xs">
+              <div class="min-w-0">
+                <span class="font-extrabold t-main block truncate">${p.empName}</span>
+                <span class="text-[10px] t-muted">${new Date(p.timestamp).toLocaleDateString()} • ${PAYMENT_META[p.method]?.short || p.method}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="font-black t-emerald num">${formatETB(p.totalPaid)}</span>
+                <button type="button" onclick="openPayoutReceiptShare('${p.id}')" class="w-8 h-8 rounded-xl bg-sky-500/15 t-sky flex items-center justify-center text-xs tap-scale" title="Share Receipt">
+                  <i class="fa-solid fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    // ==========================================
+    // TAB 4: OWNER WALLET, EXPENSES & ALL TRANSACTIONS
+    // ==========================================
+    function setOwnerPeriodFilter(period) {
+      ownerPeriodFilter = period;
+      ['today', 'unsettled', 'all'].forEach(p => {
+        const btn = document.getElementById('ownerperiod-' + p);
+        if (!btn) return;
+        btn.className = p === period
+          ? 'px-2.5 py-1 rounded-lg gold-gradient font-extrabold'
+          : 'px-2.5 py-1 rounded-lg t-muted font-bold';
+      });
+      renderOwnerDashboard();
+    }
+
+    function renderOwnerDashboard() {
+      const filteredTxs = state.transactions.filter(tx => {
+        if (ownerPeriodFilter === 'today') return isTodayISO(tx.timestamp);
+        if (ownerPeriodFilter === 'unsettled') return !tx.weekSettled;
+        return true;
+      });
+
+      const chSum = { telebirr: 0, cbe: 0, cash: 0, other: 0 };
+      let ownerNet = 0, barberCut = 0, house100Sum = 0;
+
+      filteredTxs.forEach(tx => {
+        const ch = getTxChannelBreakdown(tx);
+        chSum.telebirr += ch.total.telebirr;
+        chSum.cbe += ch.total.cbe;
+        chSum.cash += ch.total.cash;
+        chSum.other += ch.total.other;
+        ownerNet += Number(tx.ownerShare) || 0;
+        barberCut += Number(tx.barberShare) || 0;
+        house100Sum += Number(tx.house100Total) || 0;
+      });
+
+      const chGrid = document.getElementById('ownerPaymentChannelsGrid');
+      if (chGrid) {
+        chGrid.innerHTML = `
+          <div class="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/25">
+            <span class="text-[10px] font-bold t-cyan block">📱 Telebirr</span>
+            <span class="text-sm font-black t-main num block mt-0.5">${formatETB(chSum.telebirr)}</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-purple-500/10 border border-purple-500/25">
+            <span class="text-[10px] font-bold t-purple block">🏦 CBE Bank</span>
+            <span class="text-sm font-black t-main num block mt-0.5">${formatETB(chSum.cbe)}</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
+            <span class="text-[10px] font-bold t-emerald block">💵 Cash Drawer</span>
+            <span class="text-sm font-black t-main num block mt-0.5">${formatETB(chSum.cash)}</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25">
+            <span class="text-[10px] font-bold t-gold block">💳 Other Banks</span>
+            <span class="text-sm font-black t-main num block mt-0.5">${formatETB(chSum.other)}</span>
+          </div>
+        `;
+      }
+
+      const statsGrid = document.getElementById('ownerStatsGrid');
+      if (statsGrid) {
+        statsGrid.innerHTML = `
+          <div class="p-3 rounded-2xl surf-subtle">
+            <span class="text-[10px] t-muted font-bold block">🏠 Net Owner Share</span>
+            <span class="text-sm font-black t-emerald num block mt-0.5">${formatETB(ownerNet)}</span>
+          </div>
+          <div class="p-3 rounded-2xl surf-subtle">
+            <span class="text-[10px] t-muted font-bold block">✂️ Barbers Share</span>
+            <span class="text-sm font-black t-gold num block mt-0.5">${formatETB(barberCut)}</span>
+          </div>
+        `;
+      }
+
+      const hTotalEl = document.getElementById('ownerHouse100Total');
+      if (hTotalEl) hTotalEl.textContent = formatETB(house100Sum);
+
+      let washRevenue = 0, washCount = 0, dyeRevenue = 0, dyeCount = 0;
+      filteredTxs.forEach(tx => {
+        (tx.services || []).forEach(s => {
+          if (s.rule === 'house100') {
+            const nm = `${s.nameEn} ${s.nameAm}`.toLowerCase();
+            if (nm.includes('dye') || nm.includes('ቀለም')) { dyeRevenue += Number(s.price) || 0; dyeCount++; }
+            else { washRevenue += Number(s.price) || 0; washCount++; }
+          }
+        });
+      });
+
+      const houseBreakdownEl = document.getElementById('ownerHouseServicesBreakdown');
+      if (houseBreakdownEl) {
+        houseBreakdownEl.innerHTML = `
+          <div class="p-3 rounded-2xl surf-subtle">
+            <span class="text-[10px] t-emerald font-bold block">🚿 Hair Washing</span>
+            <span class="text-xs font-black t-main num block mt-0.5">${formatETB(washRevenue)}</span>
+            <span class="text-[10px] t-muted">${washCount} washes</span>
+          </div>
+          <div class="p-3 rounded-2xl surf-subtle">
+            <span class="text-[10px] t-gold font-bold block">🎨 Hair & Beard Dye</span>
+            <span class="text-xs font-black t-main num block mt-0.5">${formatETB(dyeRevenue)}</span>
+            <span class="text-[10px] t-muted">${dyeCount} dyes</span>
+          </div>
+        `;
+      }
+
+      renderExpensesAndAdvances();
+      renderRecentTransactions();
+    }
+
+    function toggleExpenseStaffSelect() {
+      const type = document.getElementById('expTypeInput')?.value || 'shop';
+      const staffSelect = document.getElementById('expStaffIdInput');
+      if (!staffSelect) return;
+      if (type === 'advance') {
+        staffSelect.classList.remove('hidden');
+        staffSelect.innerHTML = state.employees.map(e => `<option value="${e.id}">${e.name}</option>`).join('');
+      } else {
+        staffSelect.classList.add('hidden');
+      }
+    }
+
+    function addExpenseOrAdvance() {
+      const type = document.getElementById('expTypeInput')?.value || 'shop';
+      const empId = document.getElementById('expStaffIdInput')?.value || '';
+      const emp = state.employees.find(e => e.id === empId);
+      const title = (document.getElementById('expTitleInput')?.value || '').trim();
+      const amount = Number(document.getElementById('expAmountInput')?.value) || 0;
+      const method = document.getElementById('expMethodInput')?.value || 'cash';
+
+      if (amount <= 0) {
+        showToast('⚠️ Enter a valid amount in ETB');
+        return;
+      }
+
+      if (!state.expenses) state.expenses = [];
+      state.expenses.unshift({
+        id: 'exp_' + Date.now(),
+        timestamp: new Date().toISOString(),
+        type,
+        empId: type === 'advance' ? empId : '',
+        empName: type === 'advance' && emp ? emp.name : '',
+        title: title || (type === 'advance' ? 'Staff Cash Advance / ብድር' : 'Salon Supply / የቤት ወጪ'),
+        amount,
+        method,
+        settled: false
+      });
+
+      document.getElementById('expTitleInput').value = '';
+      document.getElementById('expAmountInput').value = '';
+      saveState();
+      showToast(type === 'advance' ? 'Staff advance recorded' : 'Shop expense recorded');
+    }
+
+    function requestDeleteExpense(id) {
+      openConfirmModal(
+        'Delete Expense Record?',
+        'Remove this expense or staff advance from the log?',
+        'Delete',
+        () => {
+          state.expenses = (state.expenses || []).filter(e => e.id !== id);
+          saveState();
+          showToast('Expense removed');
+        }
+      );
+    }
+
+    function renderExpensesAndAdvances() {
+      const expenses = state.expenses || [];
+      const totalExp = expenses.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      const badge = document.getElementById('ownerExpensesTotalBadge');
+      if (badge) badge.textContent = formatETB(totalExp);
+
+      const listEl = document.getElementById('expensesListContainer');
+      if (!listEl) return;
+
+      if (expenses.length === 0) {
+        listEl.innerHTML = `<div class="text-[11px] t-muted text-center py-2">No expenses or staff advances yet.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = expenses.slice(0, 8).map(ex => {
+        const dt = new Date(ex.timestamp).toLocaleDateString([], { month: 'short', day: 'numeric' });
+        return `
+          <div class="p-2.5 rounded-xl surf-subtle flex items-center justify-between text-xs">
+            <div class="min-w-0">
+              <span class="font-bold t-main block truncate">
+                ${ex.type === 'advance' ? `👤 ${ex.empName}: ` : '🏪 '}${ex.title}
+                ${ex.settled ? '<span class="text-[9px] t-emerald ml-1">(Deducted ✓)</span>' : ''}
+              </span>
+              <span class="text-[10px] t-muted">${dt} • ${PAYMENT_META[ex.method]?.short || ex.method}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-black t-rose num">-${formatETB(ex.amount)}</span>
+              <button type="button" onclick="requestDeleteExpense('${ex.id}')" class="w-7 h-7 rounded-lg bg-rose-500/12 t-rose flex items-center justify-center text-[10px]">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportTransactionsCSV() {
+      if (!state.transactions || state.transactions.length === 0) {
+        showToast('No transactions to export yet');
+        return;
+      }
+      const headers = ['Date', 'Time', 'Barber', 'Washer', 'Services', 'ServiceTotal', 'House100', 'SharedPool', 'BarberShare', 'OwnerShare', 'BarberTip', 'WasherTip', 'PaymentMethod', 'Note'];
+      const rows = state.transactions.map(tx => {
+        const d = new Date(tx.timestamp);
+        const srvNames = (tx.services || []).map(s => s.nameEn || s.nameAm).join(' + ');
+        return [
+          d.toLocaleDateString(), d.toLocaleTimeString(),
+          `"${tx.barberName || ''}"`, `"${tx.washerName || ''}"`, `"${srvNames}"`,
+          tx.serviceTotal || 0, tx.house100Total || 0, tx.sharedPoolTotal || 0,
+          tx.barberShare || 0, tx.ownerShare || 0, tx.barberTip || 0, tx.washerTip || 0,
+          tx.paymentMethod || 'cash', `"${(tx.paymentNote || '').replace(/"/g, '""')}"`
+        ].join(',');
+      });
+
+      const csvContent = "data:text/csv;charset=utf-8,\uFEFF" + [headers.join(','), ...rows].join('\n');
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csvContent));
+      link.setAttribute('download', `zila_salon_sales_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast('Excel CSV downloaded');
+    }
+
+    function renderRecentTransactions() {
+      const searchQ = (document.getElementById('txSearchInput')?.value || '').toLowerCase().trim();
+      const filtered = state.transactions.filter(tx => {
+        if (txPaymentFilter !== 'all') {
+          if (txPaymentFilter === 'unpaid_tips') {
+            if (!((tx.barberTip > 0 && tx.barberTipStatus === 'unpaid') || (tx.washerTip > 0 && tx.washerTipStatus === 'unpaid'))) return false;
+          } else if (tx.paymentMethod === 'split' && tx.splitBreakdown) {
+            if ((Number(tx.splitBreakdown[txPaymentFilter]) || 0) <= 0) return false;
+          } else if (tx.paymentMethod !== txPaymentFilter) {
+            return false;
+          }
+        }
+        if (!searchQ) return true;
+        const srvStr = (tx.services || []).map(s => `${s.nameAm} ${s.nameEn}`).join(' ').toLowerCase();
+        return srvStr.includes(searchQ) || (tx.barberName || '').toLowerCase().includes(searchQ) || (tx.paymentNote || '').toLowerCase().includes(searchQ);
+      });
+
+      const badge = document.getElementById('recentCountBadge');
+      if (badge) badge.textContent = filtered.length;
+
+      const listEl = document.getElementById('recentTransactionsList');
+      if (!listEl) return;
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-5 text-xs t-muted">No matching transactions found.</div>`;
+      } else {
+        listEl.innerHTML = filtered.slice(0, 30).map(formatTxRowHTML).join('');
+      }
+    }
+
+    // ==========================================
+    // TAB 5: SETUP SERVICES, STAFF & BACKUP
+    // ==========================================
+    function switchSettingsSubTab(sub) {
+      ['services', 'staff', 'backup'].forEach(s => {
+        const pane = document.getElementById(`settings-${s}-pane`);
+        const btn = document.getElementById(`subtab-${s}-btn`);
+        if (pane) pane.classList.toggle('hidden', s !== sub);
+        if (btn) {
+          btn.className = s === sub
+            ? 'py-2.5 rounded-xl gold-gradient font-extrabold text-xs tap-scale'
+            : 'py-2.5 rounded-xl t-muted font-bold text-xs tap-scale';
+        }
+      });
+    }
+
+    function saveServiceConfig() {
+      const editId = document.getElementById('editServiceId')?.value || '';
+      const nameAm = (document.getElementById('srvNameAm')?.value || '').trim();
+      const nameEn = (document.getElementById('srvNameEn')?.value || '').trim();
+      const price = Number(document.getElementById('srvPrice')?.value) || 0;
+      const category = document.getElementById('srvCategory')?.value || 'adult';
+      const rule = document.querySelector('input[name="srvRule"]:checked')?.value || 'commission';
+
+      if (!nameAm && !nameEn) { showToast('Enter a service name'); return; }
+
+      if (editId) {
+        const srv = state.services.find(s => s.id === editId);
+        if (srv) { srv.nameAm = nameAm || nameEn; srv.nameEn = nameEn || nameAm; srv.price = price; srv.category = category; srv.rule = rule; }
+      } else {
+        state.services.push({ id: 'srv_' + Date.now(), nameAm: nameAm || nameEn, nameEn: nameEn || nameAm, price, category, rule });
+      }
+
+      resetServiceForm();
+      saveState();
+      showToast('Service saved');
+    }
+
+    function editServiceConfig(id) {
+      const srv = state.services.find(s => s.id === id);
+      if (!srv) return;
+      document.getElementById('editServiceId').value = srv.id;
+      document.getElementById('srvNameAm').value = srv.nameAm;
+      document.getElementById('srvNameEn').value = srv.nameEn;
+      document.getElementById('srvPrice').value = srv.price;
+      document.getElementById('srvCategory').value = srv.category;
+      const r = document.querySelector(`input[name="srvRule"][value="${srv.rule}"]`);
+      if (r) r.checked = true;
+      document.getElementById('cancelServiceEditBtn')?.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function requestDeleteService(id) {
+      openConfirmModal('Delete Service?', 'Remove this service from your salon menu?', 'Delete', () => {
+        state.services = state.services.filter(s => s.id !== id);
+        saveState();
+        showToast('Service removed');
+      });
+    }
+
+    function resetServiceForm() {
+      ['editServiceId', 'srvNameAm', 'srvNameEn', 'srvPrice'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.getElementById('cancelServiceEditBtn')?.classList.add('hidden');
+    }
+
+    function toggleEmpCompFields(autoSuggestName = false) {
+      const role = document.getElementById('empRole')?.value || 'barber';
+      document.getElementById('empCommissionWrap')?.classList.toggle('hidden', role !== 'barber');
+      document.getElementById('empSalaryWrap')?.classList.toggle('hidden', role !== 'washer');
+
+      const editId = document.getElementById('editStaffId')?.value || '';
+      const nameInput = document.getElementById('empName');
+      if (autoSuggestName && !editId && nameInput) {
+        const curVal = nameInput.value.trim();
+        if (!curVal || curVal.startsWith('ባርበር ') || curVal.startsWith('አጣቢ ')) {
+          nameInput.value = getNextStaffDefaultName(role);
+        }
+      }
+    }
+
+    function saveStaffConfig() {
+      const editId = document.getElementById('editStaffId')?.value || '';
+      const role = document.getElementById('empRole')?.value || 'barber';
+      let name = (document.getElementById('empName')?.value || '').trim();
+      const commissionPct = Number(document.getElementById('empCommission')?.value) || 50;
+      const monthlySalary = Number(document.getElementById('empSalary')?.value) || 6000;
+
+      if (!name) name = getNextStaffDefaultName(role);
+
+      if (editId) {
+        const emp = state.employees.find(e => e.id === editId);
+        if (emp) {
+          emp.name = name; emp.role = role;
+          emp.commissionPct = role === 'barber' ? commissionPct : 0;
+          emp.monthlySalary = role === 'washer' ? monthlySalary : 0;
+        }
+      } else {
+        const newEmp = {
+          id: 'emp_' + Date.now(), name, role,
+          commissionPct: role === 'barber' ? commissionPct : 0,
+          monthlySalary: role === 'washer' ? monthlySalary : 0
+        };
+        state.employees.push(newEmp);
+        if (role === 'barber') selectedBarberId = newEmp.id;
+        if (role === 'washer') selectedWasherId = newEmp.id;
+      }
+
+      resetStaffForm();
+      saveState();
+      showToast(`Saved ${name}`);
+    }
+
+    function editStaffConfig(id) {
+      const emp = state.employees.find(e => e.id === id);
+      if (!emp) return;
+      document.getElementById('editStaffId').value = emp.id;
+      document.getElementById('empName').value = emp.name;
+      document.getElementById('empRole').value = emp.role;
+      document.getElementById('empCommission').value = emp.commissionPct || 50;
+      document.getElementById('empSalary').value = emp.monthlySalary || 6000;
+      toggleEmpCompFields();
+      document.getElementById('cancelStaffEditBtn')?.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function requestDeleteStaff(id) {
+      openConfirmModal('Remove Staff Member?', 'Existing past sales will remain in history.', 'Remove', () => {
+        state.employees = state.employees.filter(e => e.id !== id);
+        if (selectedBarberId === id) selectedBarberId = '';
+        if (selectedWasherId === id) selectedWasherId = '';
+        saveState();
+        showToast('Staff removed');
+      });
+    }
+
+    function resetStaffForm() {
+      document.getElementById('editStaffId').value = '';
+      document.getElementById('empName').value = '';
+      document.getElementById('cancelStaffEditBtn')?.classList.add('hidden');
+    }
+
+    function renderSettings() {
+      const srvList = document.getElementById('settingsServiceList');
+      if (srvList) {
+        srvList.innerHTML = state.services.map(s => `
+          <div class="p-3 rounded-2xl surf-subtle flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <span class="font-extrabold t-main block truncate">${s.nameAm} / ${s.nameEn}</span>
+              <span class="text-[10px] ${s.rule === 'house100' ? 't-emerald' : 't-gold'} font-bold num">
+                ${formatETB(s.price)} • ${s.rule === 'house100' ? '🏠 100% House' : '✂️ Shared'}
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="editServiceConfig('${s.id}')" class="px-2.5 py-1.5 rounded-xl surf-card t-gold text-[10px] font-extrabold tap-scale">Edit</button>
+              <button type="button" onclick="requestDeleteService('${s.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 t-rose text-[10px] font-extrabold tap-scale">Del</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const staffList = document.getElementById('settingsStaffList');
+      if (staffList) {
+        staffList.innerHTML = state.employees.map(e => `
+          <div class="p-3 rounded-2xl surf-subtle flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <span class="font-extrabold t-main block truncate">${e.role === 'barber' ? '✂️' : '🚿'} ${e.name}</span>
+              <span class="text-[10px] t-muted font-bold num">
+                ${e.role === 'barber' ? `${e.commissionPct}% Barber Share` : `${formatETB(e.monthlySalary)} / Month`}
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="editStaffConfig('${e.id}')" class="px-2.5 py-1.5 rounded-xl surf-card t-gold text-[10px] font-extrabold tap-scale">Edit</button>
+              <button type="button" onclick="requestDeleteStaff('${e.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 t-rose text-[10px] font-extrabold tap-scale">Del</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function exportBackupJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+      const a = document.createElement('a');
+      a.setAttribute('href', dataStr);
+      a.setAttribute('download', `zila_salon_backup_${new Date().toISOString().slice(0, 10)}.json`);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('Backup file downloaded');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && imported.employees && imported.services) {
+            state = imported;
+            saveState();
+            showToast('Backup restored successfully');
+          }
+        } catch (err) {
+          showToast('⚠️ Invalid backup file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function loadSampleDemoTransactions() {
+      ensureDefaultPosStaff();
+      const b1 = state.employees.find(e => e.role === 'barber') || { id: 'emp_barber_1', name: 'ባርበር 1 / Barber 1', commissionPct: 60 };
+      const w1 = state.employees.find(e => e.role === 'washer') || { id: 'emp_washer_1', name: 'አጣቢ 1 / Washer 1' };
+
+      state.transactions.unshift({
+        id: 'tx_demo_' + Date.now(),
+        timestamp: new Date().toISOString(),
+        barberId: b1.id, barberName: b1.name, barberCommissionPct: b1.commissionPct,
+        washerId: w1.id, washerName: w1.name,
+        services: [
+          { serviceId: 'srv_adult_cut', nameEn: 'Adult Regular Haircut', nameAm: 'መደበኛ የፀጉር ቁርጥ', price: 300, rule: 'commission' },
+          { serviceId: 'srv_hair_wash', nameEn: 'Adult Hair Wash', nameAm: 'የፀጉር እጥበት', price: 150, rule: 'house100' }
+        ],
+        house100Total: 150, sharedPoolTotal: 300, serviceTotal: 450,
+        barberShare: Math.round(300 * (b1.commissionPct / 100)),
+        ownerShare: 150 + (300 - Math.round(300 * (b1.commissionPct / 100))),
+        barberTip: 50, barberTipStatus: 'unpaid', barberTipChannel: 'same',
+        washerTip: 50, washerTipStatus: 'unpaid', washerTipChannel: 'same',
+        paymentMethod: 'telebirr', splitBreakdown: null, paymentNote: 'Demo Customer', weekSettled: false
+      });
+
+      saveState();
+      showToast('Sample sale loaded');
+    }
+
+    // ==========================================
+    // MULTI-PLATFORM SHARE ENGINE
+    // ==========================================
+    function generateFormattedShareText(preset) {
+      const nowStr = new Date().toLocaleString([], { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+      if (preset === 'daily') {
+        const todayTxs = state.transactions.filter(tx => isTodayISO(tx.timestamp));
+        let srvSum = 0, ownerSum = 0, barberSum = 0, tipsSum = 0;
+        const ch = { telebirr: 0, cbe: 0, cash: 0, other: 0 };
+        todayTxs.forEach(tx => {
+          srvSum += Number(tx.serviceTotal) || 0;
+          ownerSum += Number(tx.ownerShare) || 0;
+          barberSum += Number(tx.barberShare) || 0;
+          tipsSum += (Number(tx.barberTip) || 0) + (Number(tx.washerTip) || 0);
+          const b = getTxChannelBreakdown(tx);
+          ch.telebirr += b.total.telebirr; ch.cbe += b.total.cbe; ch.cash += b.total.cash; ch.other += b.total.other;
+        });
+        return [
+          `✂️ ZILA MEN'S BEAUTY SALON (ዚላ የወንዶች የውበት ሳሎን)`,
+          `📊 የዛሬ ሽያጭ ሪፖርት / Daily Sales Report`,
+          `📅 ${nowStr}`,
+          `━━━━━━━━━━━━━━`,
+          `🧾 Customers Served: ${todayTxs.length}`,
+          `💰 Total Collected: ${formatETB(srvSum + tipsSum)}`,
+          `   • Services: ${formatETB(srvSum)} | Tips: ${formatETB(tipsSum)}`,
+          `━━━━━━━━━━━━━━`,
+          `📱 Telebirr: ${formatETB(ch.telebirr)}`,
+          `🏦 CBE Bank: ${formatETB(ch.cbe)}`,
+          `💵 Cash: ${formatETB(ch.cash)}`,
+          `💳 Other Bank: ${formatETB(ch.other)}`,
+          `━━━━━━━━━━━━━━`,
+          `🏠 Owner Share: ${formatETB(ownerSum)}`,
+          `✂️ Barbers Share: ${formatETB(barberSum)}`
+        ].join('\n');
+      }
+
+      if (preset === 'weekly') {
+        const activeTxs = state.transactions.filter(tx => !tx.weekSettled);
+        let activeGross = 0, activeOwner = 0, activeBarbers = 0;
+        activeTxs.forEach(tx => {
+          activeGross += Number(tx.serviceTotal) || 0;
+          activeOwner += Number(tx.ownerShare) || 0;
+          activeBarbers += Number(tx.barberShare) || 0;
+        });
+        const staffLines = state.employees.map(emp => {
+          if (emp.role === 'barber') {
+            const empTxs = activeTxs.filter(t => t.barberId === emp.id);
+            const earned = empTxs.reduce((a, b) => a + (Number(b.barberShare) || 0), 0);
+            const unpaidTips = empTxs.reduce((a, b) => a + (b.barberTipStatus === 'unpaid' ? (Number(b.barberTip) || 0) : 0), 0);
+            return `✂️ ${emp.name} (${emp.commissionPct}%):\n   • Share: ${formatETB(earned)} | Unpaid Tips: ${formatETB(unpaidTips)}`;
+          } else {
+            const unpaidWasherTips = state.transactions.reduce((a, b) => a + (b.washerId === emp.id && b.washerTipStatus === 'unpaid' ? (Number(b.washerTip) || 0) : 0), 0);
+            return `🚿 ${emp.name}:\n   • Salary: ${formatETB(emp.monthlySalary)} | Unpaid Tips: ${formatETB(unpaidWasherTips)}`;
+          }
+        }).join('\n\n');
+        return [
+          `✂️ ZILA MEN'S SALON (ዚላ የወንዶች የውበት ሳሎን)`,
+          `⚖️ ሳምንታዊ ክፍፍል / Weekly Commission Report`,
+          `📅 ${nowStr}`,
+          `━━━━━━━━━━━━━━`,
+          `📈 Unsettled Services: ${formatETB(activeGross)} (${activeTxs.length} sales)`,
+          `🏠 Owner Share: ${formatETB(activeOwner)}`,
+          `✂️ Barbers Share: ${formatETB(activeBarbers)}`,
+          `━━━━━━━━━━━━━━`,
+          staffLines
+        ].join('\n');
+      }
+
+      if (preset === 'tips') {
+        const lines = state.employees.map(emp => {
+          let unpaid = 0, paid = 0;
+          state.transactions.forEach(tx => {
+            if (emp.role === 'barber' && tx.barberId === emp.id && tx.barberTip > 0) {
+              if (tx.barberTipStatus === 'unpaid') unpaid += Number(tx.barberTip); else paid += Number(tx.barberTip);
+            }
+            if (emp.role === 'washer' && tx.washerId === emp.id && tx.washerTip > 0) {
+              if (tx.washerTipStatus === 'unpaid') unpaid += Number(tx.washerTip); else paid += Number(tx.washerTip);
+            }
+          });
+          return `${emp.role === 'barber' ? '✂️' : '🚿'} ${emp.name}: Unpaid ${formatETB(unpaid)} | Paid ${formatETB(paid)}`;
+        }).join('\n');
+        return [`✂️ ZILA MEN'S SALON — Staff Tips`, `📅 ${nowStr}`, `━━━━━━━━━━━━━━`, lines].join('\n');
+      }
+
+      if (preset === 'wallet') {
+        const filteredTxs = state.transactions.filter(tx => ownerPeriodFilter === 'today' ? isTodayISO(tx.timestamp) : (ownerPeriodFilter === 'unsettled' ? !tx.weekSettled : true));
+        const ch = { telebirr: 0, cbe: 0, cash: 0, other: 0 };
+        let ownerNet = 0, barberCut = 0, house100Sum = 0;
+        filteredTxs.forEach(tx => {
+          const b = getTxChannelBreakdown(tx);
+          ch.telebirr += b.total.telebirr; ch.cbe += b.total.cbe; ch.cash += b.total.cash; ch.other += b.total.other;
+          ownerNet += Number(tx.ownerShare) || 0; barberCut += Number(tx.barberShare) || 0; house100Sum += Number(tx.house100Total) || 0;
+        });
+        return [
+          `✂️ ZILA MEN'S SALON — Wallet & Bank`,
+          `📅 ${nowStr} (${ownerPeriodFilter.toUpperCase()})`,
+          `━━━━━━━━━━━━━━`,
+          `📱 Telebirr: ${formatETB(ch.telebirr)}`,
+          `🏦 CBE Bank: ${formatETB(ch.cbe)}`,
+          `💵 Cash: ${formatETB(ch.cash)}`,
+          `💳 Other: ${formatETB(ch.other)}`,
+          `━━━━━━━━━━━━━━`,
+          `🏠 Owner Share: ${formatETB(ownerNet)} (100% House Wash/Dye: ${formatETB(house100Sum)})`,
+          `✂️ Barbers Share: ${formatETB(barberCut)}`
+        ].join('\n');
+      }
+
+      if (preset === 'pricelist') {
+        const srvLines = state.services.map(s => `• ${s.nameAm} (${s.nameEn}) — ${formatETB(s.price)}`).join('\n');
+        return [
+          `✂️ ZILA MEN'S BEAUTY SALON (ዚላ የወንዶች የውበት ሳሎን)`,
+          `📍 አያት ወደ ጣፎ መውሰጃ መንገድ በግራ በኩል (Ayat-Tafo Road)`,
+          `💈 Service Price List / የአገልግሎት ዋጋ ዝርዝር`,
+          `━━━━━━━━━━━━━━`,
+          srvLines,
+          `━━━━━━━━━━━━━━`,
+          `✨ እንኳን ደህና መጡ! Welcome to Zila Salon!`
+        ].join('\n');
+      }
+      return '';
+    }
+
+    function openReportShareModal(preset = 'daily') {
+      document.getElementById('shareHubModal')?.classList.remove('hidden');
+      switchShareReportPreset(preset);
+    }
+
+    function switchShareReportPreset(preset) {
+      ['daily', 'weekly', 'tips', 'wallet', 'pricelist'].forEach(p => {
+        const btn = document.getElementById('sharepreset-' + p);
+        if (!btn) return;
+        btn.className = p === preset
+          ? 'shrink-0 px-3 py-1.5 rounded-xl gold-gradient font-extrabold text-[10px] tap-scale'
+          : 'shrink-0 px-3 py-1.5 rounded-xl surf-subtle t-sub font-bold text-[10px] tap-scale';
+      });
+      const ta = document.getElementById('shareMessageTextarea');
+      if (ta) ta.value = generateFormattedShareText(preset);
+    }
+
+    function openSingleTransactionShare(txId) {
+      const tx = state.transactions.find(t => t.id === txId);
+      if (!tx) return;
+      const dt = new Date(tx.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const srvLines = (tx.services || []).map(s => `   • ${s.nameAm || s.nameEn}: ${formatETB(s.price)}`).join('\n') || '   • Tip Only';
+      const total = (Number(tx.serviceTotal) || 0) + (Number(tx.barberTip) || 0) + (Number(tx.washerTip) || 0);
+      const text = [
+        `✂️ ZILA MEN'S BEAUTY SALON`,
+        `🧾 Sale Receipt / የሽያጭ ደረሰኝ`,
+        `📅 ${dt}`,
+        `━━━━━━━━━━━━━━`,
+        srvLines,
+        `━━━━━━━━━━━━━━`,
+        `✂️ Barber: ${tx.barberName} (Share: ${formatETB(tx.barberShare)})`,
+        `🏠 House Share: ${formatETB(tx.ownerShare)}`,
+        tx.barberTip > 0 ? `💵 Barber Tip: ${formatETB(tx.barberTip)}` : null,
+        tx.washerTip > 0 ? `🚿 Washer Tip: ${formatETB(tx.washerTip)}` : null,
+        `💳 Paid Via: ${PAYMENT_META[tx.paymentMethod]?.label || tx.paymentMethod}`,
+        `💰 TOTAL PAID: ${formatETB(total)}`
+      ].filter(Boolean).join('\n');
+      document.getElementById('shareHubModal')?.classList.remove('hidden');
+      document.getElementById('shareMessageTextarea').value = text;
+    }
+
+    function openSingleStaffSlipShare(empId) {
+      const emp = state.employees.find(e => e.id === empId);
+      if (!emp) return;
+      const activeTxs = state.transactions.filter(tx => !tx.weekSettled);
+      const dt = new Date().toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' });
+      const empAdvances = (state.expenses || []).filter(ex => ex.type === 'advance' && ex.empId === emp.id && !ex.settled);
+      const advanceSum = empAdvances.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+
+      let text = '';
+      if (emp.role === 'barber') {
+        const empTxs = activeTxs.filter(t => t.barberId === emp.id);
+        const barberEarned = empTxs.reduce((a, b) => a + (Number(b.barberShare) || 0), 0);
+        const unpaidTips = empTxs.reduce((a, b) => a + (b.barberTipStatus === 'unpaid' ? (Number(b.barberTip) || 0) : 0), 0);
+        text = [
+          `✂️ ZILA MEN'S SALON — Weekly Pay Slip`,
+          `📅 ${dt}`,
+          `━━━━━━━━━━━━━━`,
+          `👤 Barber: ${emp.name} (${emp.commissionPct}%)`,
+          `✂️ Commission: ${formatETB(barberEarned)}`,
+          `💵 Unpaid Tips: ${formatETB(unpaidTips)}`,
+          advanceSum > 0 ? `🔻 Advance Deducted: -${formatETB(advanceSum)}` : null,
+          `━━━━━━━━━━━━━━`,
+          `✅ NET DUE: ${formatETB(Math.max(0, barberEarned + unpaidTips - advanceSum))}`
+        ].filter(Boolean).join('\n');
+      } else {
+        const unpaidTips = state.transactions.reduce((a, b) => a + (b.washerId === emp.id && b.washerTipStatus === 'unpaid' ? (Number(b.washerTip) || 0) : 0), 0);
+        text = [
+          `✂️ ZILA MEN'S SALON — Washer Pay Slip`,
+          `📅 ${dt}`,
+          `━━━━━━━━━━━━━━`,
+          `🚿 Staff: ${emp.name}`,
+          `💰 Monthly Salary: ${formatETB(emp.monthlySalary)}`,
+          `💵 Unpaid Tips: ${formatETB(unpaidTips)}`,
+          advanceSum > 0 ? `🔻 Advance Deducted: -${formatETB(advanceSum)}` : null
+        ].filter(Boolean).join('\n');
+      }
+      document.getElementById('shareHubModal')?.classList.remove('hidden');
+      document.getElementById('shareMessageTextarea').value = text;
+    }
+
+    function openPayoutReceiptShare(payoutId) {
+      const p = state.payoutHistory.find(item => item.id === payoutId);
+      if (!p) return;
+      const dt = new Date(p.timestamp).toLocaleString([], { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const text = [
+        `✂️ ZILA MEN'S SALON — Payout Receipt`,
+        `📅 ${dt}`,
+        `━━━━━━━━━━━━━━`,
+        `👤 Paid To: ${p.empName}`,
+        `✂️ Commission/Salary: ${formatETB(p.commissionPaid)}`,
+        `💵 Tips Included: ${formatETB(p.tipsIncluded)}`,
+        p.advanceDeducted > 0 ? `🔻 Advance Deducted: -${formatETB(p.advanceDeducted)}` : null,
+        `💳 Paid Via: ${PAYMENT_META[p.method]?.label || p.method}`,
+        `━━━━━━━━━━━━━━`,
+        `💰 TOTAL SETTLED: ${formatETB(p.totalPaid)} (PAID ✓)`
+      ].filter(Boolean).join('\n');
+      document.getElementById('shareHubModal')?.classList.remove('hidden');
+      document.getElementById('shareMessageTextarea').value = text;
+    }
+
+    function closeShareHubModal() {
+      document.getElementById('shareHubModal')?.classList.add('hidden');
+    }
+
+    function copyShareMessageToClipboard() {
+      const ta = document.getElementById('shareMessageTextarea');
+      if (!ta) return;
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Copied to clipboard');
+      } catch (e) {
+        showToast('Copied');
+      }
+    }
+
+    function shareViaPlatform(platform) {
+      const ta = document.getElementById('shareMessageTextarea');
+      const text = (ta ? ta.value : '').trim();
+      if (!text) return;
+      const encoded = encodeURIComponent(text);
+
+      if (platform === 'telegram') {
+        window.open(`https://t.me/share/url?url=${encodeURIComponent('💈 Zila Men\'s Salon')}&text=${encoded}`, '_blank');
+      } else if (platform === 'whatsapp') {
+        window.open(`https://wa.me/?text=${encoded}`, '_blank');
+      } else if (platform === 'sms') {
+        const sep = /iPad|iPhone|iPod/.test(navigator.userAgent) ? '&' : '?';
+        window.location.href = `sms:${sep}body=${encoded}`;
+      } else if (platform === 'email') {
+        window.location.href = `mailto:?subject=${encodeURIComponent("Zila Men's Beauty Salon Report")}&body=${encoded}`;
+      } else if (platform === 'native') {
+        if (navigator.share) {
+          navigator.share({ title: "Zila Men's Beauty Salon", text }).catch(() => {});
+        } else {
+          copyShareMessageToClipboard();
+        }
+      }
+    }
+
+    // ==========================================
+    // MASTER RENDER & OFFLINE BOOTSTRAP
+    // ==========================================
+    function renderAll() {
+      applyThemeAndLang();
+      ensureDefaultPosStaff();
+      renderPosStaffSelectors();
+      renderPosServiceGrid();
+      updateLiveCalculation();
+      renderPosStripAndTodaySales();
+      renderTipTracker();
+      renderWeeklyPayroll();
+      renderOwnerDashboard();
+      renderSettings();
+      updateFloatingDockVisibility();
+    }
+
+    function registerOfflineServiceWorker() {
+      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+        try {
+          const swCode = `
+            const CACHE_NAME = 'zila-salon-offline-v3';
+            self.addEventListener('install', e => self.skipWaiting());
+            self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+            self.addEventListener('fetch', e => {
+              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+            });
+          `;
+          const blob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+        } catch (err) {}
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      setupSmartDockObserver();
+      registerOfflineServiceWorker();
+    });
+  </script>
+</body>
+</html>
